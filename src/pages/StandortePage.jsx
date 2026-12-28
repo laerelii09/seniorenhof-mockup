@@ -1,18 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Bus,
-  Car,
-  CheckCircle2,
-  Compass,
-  MapPin,
-  Network,
-  Phone,
-  PlayCircle,
-} from 'lucide-react';
+import { Play } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SectionTabs from '../components/SectionTabs';
+import ThinArrow from '../components/ThinArrow';
 import { LOCATIONS } from '../data/locations';
 
 const TABS = [
@@ -27,29 +18,68 @@ function LocationDetail({ location }) {
   const [droneNotice, setDroneNotice] = useState(false);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      {/* Vorstellung Standort */}
-      <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <div className="mb-5 inline-flex rounded-xl bg-[#EAEAEA] px-5 py-3">
-            <img
-              src={location.logo}
-              alt={`Logo ${location.fullName}`}
-              className="h-14 w-auto"
-            />
-          </div>
-          <h2 className="text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-            Willkommen im {location.fullName}
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-[#21211F]">
-            {location.introText}
-          </p>
+    <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+      {/* Grosses Hauptfoto (scharfe Kanten, kein Rahmen) */}
+      <div className="mb-14">
+        <img
+          src={location.heroImage}
+          alt={`${location.fullName} Aussenansicht`}
+          className="h-72 w-full object-cover sm:h-96 lg:h-[480px]"
+        />
+      </div>
 
-          <ul className="mt-6 space-y-3">
+      {/* Vorstellung Standort: Fakten links, Text rechts (wie bad-ammannsegg.ch) */}
+      <section className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <aside className="lg:col-span-4">
+          <img
+            src={location.logo}
+            alt={`Logo ${location.fullName}`}
+            className="h-14 w-auto"
+          />
+
+          <dl className="mt-8 divide-y divide-[#DCDAD2] border-y border-[#DCDAD2]">
+            {location.facts.map((fact) => (
+              <div key={fact.label} className="py-4">
+                <dt className="text-[12px] font-medium tracking-[0.14em] text-[#738832] uppercase">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1 text-[16px] text-[#21211F]">{fact.value}</dd>
+              </div>
+            ))}
+            <div className="py-4">
+              <dt className="text-[12px] font-medium tracking-[0.14em] text-[#738832] uppercase">
+                Telefon
+              </dt>
+              <dd className="mt-1 text-[16px]">
+                <a
+                  href={location.address.phoneHref}
+                  className="font-medium text-[#21211F] hover:text-[#C9731A]"
+                >
+                  {location.address.phone}
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-6">
+            <Link to="/kontakt" className="btn-amber w-full justify-center">
+              Besichtigung vereinbaren
+            </Link>
+          </div>
+        </aside>
+
+        <div className="lg:col-span-8">
+          <span className="editorial-label">{location.claim}</span>
+          <h2 className="mt-2 text-3xl font-light text-[#21211F] sm:text-4xl">
+            {location.fullName}
+          </h2>
+          <p className="mt-5 text-[18px] leading-relaxed text-[#21211F]">{location.introText}</p>
+
+          <ul className="mt-8 space-y-3 border-t border-[#DCDAD2] pt-6 text-[17px] text-[#575752]">
             {location.highlights.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-base text-[#21211F]">
-                <CheckCircle2
-                  className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]"
+              <li key={item} className="flex items-start gap-3">
+                <span
+                  className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9731A]"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -57,40 +87,16 @@ function LocationDetail({ location }) {
             ))}
           </ul>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/kontakt" className="btn-primary">
-              <span>Besichtigung vereinbaren</span>
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
-            <a href={location.address.phoneHref} className="btn-outline">
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>Tel. {location.address.phone}</span>
-            </a>
-          </div>
-        </div>
-
-        <div className="space-y-4 lg:col-span-6">
-          <div className="overflow-hidden rounded-2xl border border-[#E2E3DF] shadow-xs">
-            <img
-              src={location.heroImage}
-              alt={`${location.fullName} – Hauptansicht`}
-              className="h-72 w-full object-cover sm:h-96"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
+          {/* Zwei ergänzende Einblicke */}
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {location.galleryImages.slice(1, 3).map((img) => (
-              <figure
-                key={img.src}
-                className="overflow-hidden rounded-xl border border-[#E2E3DF] bg-[#F8F8F6]"
-              >
+              <figure key={img.src}>
                 <img
                   src={img.src}
                   alt={img.caption}
-                  className="h-40 w-full object-cover"
+                  className="h-52 w-full object-cover"
                 />
-                <figcaption className="px-3 py-2 text-xs text-[#525450]">
-                  {img.caption}
-                </figcaption>
+                <figcaption className="mt-2 text-[14px] text-[#575752]">{img.caption}</figcaption>
               </figure>
             ))}
           </div>
@@ -98,26 +104,24 @@ function LocationDetail({ location }) {
       </section>
 
       {/* Rundgang inkl. Video-Platzhalter */}
-      <section className="mt-16 rounded-2xl border border-[#E2E3DF] bg-[#F8F8F6] p-6 sm:p-10">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <section className="mt-20 border-t border-[#DCDAD2] pt-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <span className="inline-block rounded-full bg-[#FEF4E7] px-3.5 py-1 text-sm font-bold text-[#A65604]">
-              Rundgang
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-              Einblick ins Haus – virtueller Rundgang
+            <span className="editorial-label">Rundgang</span>
+            <h2 className="mt-2 text-2xl font-light text-[#21211F] sm:text-3xl">
+              Ein erster Blick ins Haus
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#525450]">
+            <p className="mt-4 text-[17px] leading-relaxed text-[#575752]">
               {location.tourDescription}
             </p>
-            <p className="mt-4 text-base text-[#21211F]">
-              Am besten spüren Sie unsere Atmosphäre bei einem persönlichen Besuch vor Ort –
-              gerne bei einer Tasse Kaffee.
+            <p className="mt-3 text-[16px] text-[#575752]">
+              Noch besser lernen Sie uns persönlich kennen – kommen Sie gerne auf einen Kaffee
+              vorbei.
             </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-2xl border border-[#D4D7D8] bg-[#21211F]">
+            <div className="relative bg-[#21211F]">
               <img
                 src={location.secondaryImage}
                 alt={location.videoPlaceholderTitle}
@@ -127,20 +131,21 @@ function LocationDetail({ location }) {
                 <button
                   type="button"
                   onClick={() => setVideoNotice((prev) => !prev)}
-                  className="group inline-flex min-h-[56px] items-center gap-3 rounded-full bg-[#F89728] px-6 py-3 text-base font-bold text-[#21211F] shadow-md transition-colors hover:bg-[#E58315]"
+                  className="btn-amber"
                 >
-                  <PlayCircle className="h-7 w-7" aria-hidden="true" />
+                  <Play className="h-4 w-4" aria-hidden="true" />
                   <span>Rundgang-Video abspielen</span>
                 </button>
-                <p className="mt-4 max-w-md text-base font-bold text-white drop-shadow-xs">
+                <p className="mt-4 text-[16px] font-medium text-white">
                   {location.videoPlaceholderTitle}
                 </p>
-                <p className="mt-1 max-w-lg text-sm text-white/90">
+                <p className="mt-1 max-w-md text-[14px] text-white/85">
                   {location.videoPlaceholderNote}
                 </p>
                 {videoNotice && (
-                  <p className="mt-3 rounded-lg bg-[#1B7576] px-4 py-2 text-sm font-medium text-white">
-                    Mockup-Hinweis: Hier startet nach der Finalisierung das eingebettete Hausrundgang-Video.
+                  <p className="mt-3 bg-[#21211F]/90 px-4 py-2 text-[14px] text-white">
+                    Mockup-Platzhalter: Nach der Freigabe wird hier das Hausrundgang-Video
+                    eingebunden.
                   </p>
                 )}
               </div>
@@ -150,81 +155,71 @@ function LocationDetail({ location }) {
       </section>
 
       {/* Lage & Anfahrt inkl. Drohnenaufnahme-Platzhalter */}
-      <section className="mt-16">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="rounded-2xl border border-[#E2E3DF] bg-white p-6 shadow-2xs sm:p-8 lg:col-span-6">
-            <span className="inline-block rounded-full bg-[#F4F8E0] px-3.5 py-1 text-sm font-bold text-[#4B5B0E]">
-              Lage &amp; Anfahrt
-            </span>
-            <h2 className="mt-3 text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-              So finden Sie uns
+      <section className="mt-20 border-t border-[#DCDAD2] pt-14">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <span className="editorial-label">Lage &amp; Anfahrt</span>
+            <h2 className="mt-2 text-2xl font-light text-[#21211F] sm:text-3xl">
+              So finden Sie zu uns
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#525450]">
+            <p className="mt-4 text-[17px] leading-relaxed text-[#575752]">
               {location.directions.summary}
             </p>
 
-            <div className="mt-6 space-y-4">
-              <div className="flex items-start gap-3 rounded-xl bg-[#F8F8F6] p-4">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#F89728]" aria-hidden="true" />
-                <div>
-                  <h3 className="font-bold text-[#21211F]">Adresse</h3>
-                  <p className="text-base text-[#525450]">
-                    {location.name}, {location.address.street}, {location.address.zipCity}
-                  </p>
-                </div>
+            <dl className="mt-8 divide-y divide-[#DCDAD2] border-y border-[#DCDAD2]">
+              <div className="py-4">
+                <dt className="text-[13px] font-medium tracking-[0.1em] text-[#738832] uppercase">
+                  Adresse
+                </dt>
+                <dd className="mt-1 text-[16px] text-[#21211F]">
+                  {location.name}, {location.address.street}, {location.address.zipCity}
+                </dd>
               </div>
-
-              <div className="flex items-start gap-3 rounded-xl bg-[#F8F8F6] p-4">
-                <Bus className="mt-1 h-5 w-5 shrink-0 text-[#1B7576]" aria-hidden="true" />
-                <div>
-                  <h3 className="font-bold text-[#21211F]">Öffentlicher Verkehr</h3>
-                  <p className="text-base text-[#525450]">{location.directions.publicTransport}</p>
-                </div>
+              <div className="py-4">
+                <dt className="text-[13px] font-medium tracking-[0.1em] text-[#738832] uppercase">
+                  Öffentlicher Verkehr
+                </dt>
+                <dd className="mt-1 text-[16px] text-[#575752]">
+                  {location.directions.publicTransport}
+                </dd>
               </div>
-
-              <div className="flex items-start gap-3 rounded-xl bg-[#F8F8F6] p-4">
-                <Car className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]" aria-hidden="true" />
-                <div>
-                  <h3 className="font-bold text-[#21211F]">Mit dem Auto</h3>
-                  <p className="text-base text-[#525450]">{location.directions.car}</p>
-                </div>
+              <div className="py-4">
+                <dt className="text-[13px] font-medium tracking-[0.1em] text-[#738832] uppercase">
+                  Mit dem Auto
+                </dt>
+                <dd className="mt-1 text-[16px] text-[#575752]">{location.directions.car}</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Drohnenaufnahme-Platzhalter */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E2E3DF] bg-[#EAF4F4]/60 p-6 sm:p-8 lg:col-span-6">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-sm font-bold text-[#1B7576] ring-1 ring-[#1B7576]/30">
-                <Compass className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
-                <span>Drohnenaufnahme &amp; Umgebung</span>
-              </div>
-              <h3 className="mt-3 text-2xl font-bold text-[#1B7576]">
-                {location.directions.dronePlaceholderTitle}
-              </h3>
-              <p className="mt-2 text-base text-[#525450]">
-                {location.directions.dronePlaceholderNote}
-              </p>
-            </div>
+          <div className="lg:col-span-6">
+            <span className="editorial-label">Umgebung von oben</span>
+            <h3 className="mt-2 text-2xl font-light text-[#21211F]">
+              {location.directions.dronePlaceholderTitle}
+            </h3>
+            <p className="mt-3 text-[16px] text-[#575752]">
+              {location.directions.dronePlaceholderNote}
+            </p>
 
-            <div className="relative mt-6 overflow-hidden rounded-xl border-2 border-dashed border-[#1B7576]/40 bg-white">
+            <div className="relative mt-6 border border-[#DCDAD2] bg-[#21211F]">
               <img
                 src={location.heroImage}
                 alt={location.directions.dronePlaceholderTitle}
-                className="h-60 w-full object-cover opacity-55"
+                className="h-64 w-full object-cover opacity-60"
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#1B7576]/45 p-5 text-center text-white">
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-5 text-center text-white">
                 <button
                   type="button"
                   onClick={() => setDroneNotice((prev) => !prev)}
-                  className="btn-primary"
+                  className="btn-petrol"
                 >
-                  <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                  <Play className="h-4 w-4" aria-hidden="true" />
                   <span>Drohnenaufnahme ansehen</span>
                 </button>
                 {droneNotice && (
-                  <p className="mt-3 rounded-lg bg-[#21211F]/90 px-4 py-2 text-sm text-white">
-                    Mockup-Platzhalter: Die fertige Luftaufnahme wird hier nach Freigabe eingebunden.
+                  <p className="mt-3 bg-[#21211F]/90 px-4 py-2 text-[14px] text-white">
+                    Mockup-Platzhalter: Die fertige Luftaufnahme wird hier nach Freigabe
+                    eingebunden.
                   </p>
                 )}
               </div>
@@ -243,7 +238,6 @@ export default function StandortePage({ section = 'uebersicht' }) {
       <div>
         <PageHeader
           eyebrow={loc.claim}
-          badge={loc.address.zipCity}
           title={loc.fullName}
           lead={loc.shortDescription}
           breadcrumbs={[
@@ -263,7 +257,6 @@ export default function StandortePage({ section = 'uebersicht' }) {
       <div>
         <PageHeader
           eyebrow={loc.claim}
-          badge={loc.address.zipCity}
           title={loc.fullName}
           lead={loc.shortDescription}
           breadcrumbs={[
@@ -281,9 +274,9 @@ export default function StandortePage({ section = 'uebersicht' }) {
     return (
       <div>
         <PageHeader
-          eyebrow="Gemeinsam stark"
+          eyebrow="Zusammenarbeit"
           title="Verbund PFLEGT LÄBE"
-          lead="Kleine, familiäre Häuser verbunden durch ein gemeinsames Qualitäts- und Menschenbild – vom Moossee über Iffwil bis in den Buechibärg."
+          lead="Kleine Häuser, die vor Ort familiär bleiben und im Hintergrund gemeinsam stark sind."
           breadcrumbs={[
             { label: 'Standorte', path: '/standorte' },
             { label: 'Verbund PFLEGT LÄBE' },
@@ -291,58 +284,44 @@ export default function StandortePage({ section = 'uebersicht' }) {
         />
         <SectionTabs items={TABS} ariaLabel="Standorte Navigation" />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="flex items-center gap-2.5 text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-                <Network className="h-7 w-7 text-[#F89728]" aria-hidden="true" />
-                <span>Überschaubar vor Ort – stark im Verbund</span>
+              <h2 className="text-2xl font-light text-[#21211F] sm:text-3xl">
+                Persönlich vor Ort, fachlich gut vernetzt
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-[#21211F]">
-                Bewohnerinnen und Bewohner schätzen kleine, persönliche Häuser, in denen man sich
-                kennt. Gleichzeitig erfordern Pflegequalität, Weiterbildung, Küche und
-                Administration professionelle Strukturen. Genau diese Balance löst unser{' '}
-                <strong>Verbund PFLEGT LÄBE</strong>.
+              <p className="mt-5 text-[17px] leading-relaxed text-[#575752]">
+                Ältere Menschen fühlen sich in kleinen, überschaubaren Häusern wohl. Gleichzeitig
+                brauchen Pflege, Weiterbildung, Qualitätssicherung und Administration verlässliche
+                Strukturen. Im Verbund PFLEGT LÄBE verbinden wir beides.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-[#525450]">
-                Der Seniorenhof Iffwil und das Seniorenhuus Moosseedorf arbeiten unter dem Dach der
-                Senecasa AG eng zusammen und pflegen zudem eine bewährte Partnerschaft mit
-                regionalen Betrieben wie dem Alterssitz Buechibärg. So profitieren Bewohnende und
-                Mitarbeitende von geteiltem Fachwissen – ohne die familiäre Atmosphäre zu verlieren.
+              <p className="mt-4 text-[17px] leading-relaxed text-[#575752]">
+                Der Seniorenhof Iffwil und das Seniorenhuus Moosseedorf arbeiten eng zusammen und
+                pflegen eine Partnerschaft mit weiteren regionalen Betrieben wie dem Alterssitz
+                Buechibärg. So tauschen sich die Teams regelmässig aus und helfen einander bei
+                Ferien- oder Kurzzeitplätzen unkompliziert aus.
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link to="/standorte/seniorenhof-iffwil" className="btn-primary">
+              <div className="mt-8 flex flex-wrap gap-6">
+                <Link to="/standorte/seniorenhof-iffwil" className="text-arrow-link">
                   <span>Seniorenhof Iffwil</span>
+                  <ThinArrow />
                 </Link>
-                <Link to="/standorte/seniorenhuus-moosseedorf" className="btn-petrol">
+                <Link to="/standorte/seniorenhuus-moosseedorf" className="text-arrow-link">
                   <span>Seniorenhuus Moosseedorf</span>
+                  <ThinArrow />
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-[#E2E3DF] bg-[#F8F8F6] p-6 sm:p-8">
-                <h3 className="text-xl font-bold text-[#1B7576]">Vorteile unseres Verbunds</h3>
-                <ul className="mt-4 space-y-3 text-base text-[#21211F]">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]" aria-hidden="true" />
-                    <span>Persönliche, überschaubare Hausgemeinschaften an jedem Standort</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]" aria-hidden="true" />
-                    <span>Gemeinsame Weiterbildung, Fachaustausch und hohe Pflegequalität</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]" aria-hidden="true" />
-                    <span>Flexible Angebote bei Ferien-, Tagesgast- oder Kurzzeitplätzen</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]" aria-hidden="true" />
-                    <span>Ausgezeichnet mit dem Innovationspreis von Curaviva Bern</span>
-                  </li>
-                </ul>
-              </div>
+            <div className="border-t border-[#DCDAD2] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+              <p className="editorial-label">Was der Verbund bringt</p>
+              <ul className="mt-4 space-y-4 text-[16px] text-[#575752]">
+                <li>Überschaubare Hausgemeinschaften ohne anonymen Grossbetrieb</li>
+                <li>Gemeinsame Weiterbildung und fachlicher Austausch zwischen den Teams</li>
+                <li>Mehr Spielraum bei Ferien-, Tagesgast- oder kurzfristigen Aufenthalten</li>
+                <li>Ausgezeichnet mit dem Innovationspreis von Curaviva Bern</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -350,45 +329,37 @@ export default function StandortePage({ section = 'uebersicht' }) {
     );
   }
 
-  // Standard-Übersicht Standorte
   return (
     <div>
       <PageHeader
         eyebrow="Standorte"
-        title="Zwei Standorte – ein gemeinsames Versprechen"
-        lead="PFLEGT LÄBE IM DORF UND AM SEE: Lernen Sie den Seniorenhof Iffwil und das Seniorenhuus Moosseedorf näher kennen."
+        title="Seniorenhof Iffwil & Seniorenhuus Moosseedorf"
+        lead="Zwei Standorte in der Region Bern – im Dorf Iffwil und am Moossee."
         breadcrumbs={[{ label: 'Standorte' }]}
       />
       <SectionTabs items={TABS} ariaLabel="Standorte Navigation" />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
           {[LOCATIONS.iffwil, LOCATIONS.moosseedorf].map((loc) => (
-            <article
-              key={loc.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-[#E2E3DF] bg-white shadow-xs"
-            >
+            <article key={loc.id} className="flex flex-col">
               <img
                 src={loc.heroImage}
                 alt={loc.fullName}
-                className="h-64 w-full object-cover"
+                className="h-68 w-full object-cover"
               />
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-                <div>
-                  <img src={loc.logo} alt={`Logo ${loc.fullName}`} className="h-12 w-auto" />
-                  <p className="mt-4 text-base leading-relaxed text-[#525450]">
-                    {loc.shortDescription}
-                  </p>
-                  <p className="mt-4 text-sm font-semibold text-[#1B7576]">
-                    {loc.address.street}, {loc.address.zipCity} · Tel. {loc.address.phone}
-                  </p>
-                </div>
-                <div className="mt-6">
-                  <Link to={`/standorte/${loc.slug}`} className="btn-primary">
-                    <span>Mehr zum {loc.name}</span>
-                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                  </Link>
-                </div>
+              <div className="mt-6">
+                <img src={loc.logo} alt={`Logo ${loc.fullName}`} className="h-12 w-auto" />
+                <p className="mt-4 text-[17px] leading-relaxed text-[#575752]">
+                  {loc.shortDescription}
+                </p>
+                <p className="mt-4 border-t border-[#DCDAD2] pt-4 text-[15px] text-[#21211F]">
+                  {loc.address.street}, {loc.address.zipCity} · Tel. {loc.address.phone}
+                </p>
+                <Link to={`/standorte/${loc.slug}`} className="text-arrow-link mt-4">
+                  <span>Zur Standortseite</span>
+                  <ThinArrow />
+                </Link>
               </div>
             </article>
           ))}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { NAVIGATION_ITEMS } from '../data/navigation';
 import { COMPANY_INFO, LOCATIONS } from '../data/locations';
 
@@ -55,60 +55,55 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D4D7D8] bg-[#EAEAEA] shadow-xs">
-      {/* Dezenter Akzentstreifen in den Hauptfarben Orange & Grün */}
-      <div className="brand-accent-bar" aria-hidden="true" />
-
-      {/* Oberer grauer Logobereich: Zwei gleichwertige SVG-Logos + gemeinsamer Claim */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 py-3 lg:py-4">
-          {/* Desktop & Tablet: Beide SVG-Logos + vertikale Trennlinie + verbindender Claim */}
-          <div className="flex flex-1 items-center justify-between gap-4 lg:justify-start lg:gap-8">
-            <div className="flex items-center gap-3 sm:gap-5">
+    <header className="sticky top-0 z-50 border-b border-[#DCDAD2] bg-[#ECECE8]">
+      {/* Ruhiger grauer Header mit beiden bestehenden SVG-Logos */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="flex items-center justify-between gap-6 py-3.5 lg:py-4">
+          <div className="flex flex-1 items-center justify-between gap-6 lg:justify-start lg:gap-9">
+            <div className="flex items-center gap-3.5 sm:gap-6">
               <Link
                 to={`/standorte/${LOCATIONS.iffwil.slug}`}
-                className="group flex min-h-[44px] items-center rounded-lg px-2 py-1 transition-colors hover:bg-white/60"
+                className="flex min-h-[44px] items-center py-0.5 transition-opacity hover:opacity-80"
                 aria-label="Seniorenhof Iffwil – zur Standortseite"
               >
                 <img
                   src={LOCATIONS.iffwil.logo}
                   alt="Logo Seniorenhof – PFLEGT LÄBE IM DORF IFFWIL"
-                  className="h-11 w-auto sm:h-14 lg:h-16"
+                  className="h-11 w-auto sm:h-13 lg:h-15"
                 />
               </Link>
 
               <span
-                className="h-10 w-px bg-[#9FA4A5]/70 sm:h-12 lg:h-14"
+                className="h-10 w-px bg-[#B9B7AE] sm:h-12"
                 aria-hidden="true"
               />
 
               <Link
                 to={`/standorte/${LOCATIONS.moosseedorf.slug}`}
-                className="group flex min-h-[44px] items-center rounded-lg px-2 py-1 transition-colors hover:bg-white/60"
+                className="flex min-h-[44px] items-center py-0.5 transition-opacity hover:opacity-80"
                 aria-label="Seniorenhuus Moosseedorf – zur Standortseite"
               >
                 <img
                   src={LOCATIONS.moosseedorf.logo}
                   alt="Logo Seniorenhuus – PFLEGT LÄBE AM MOOSSEE"
-                  className="h-11 w-auto sm:h-14 lg:h-16"
+                  className="h-11 w-auto sm:h-13 lg:h-15"
                 />
               </Link>
             </div>
 
-            {/* Verbindender Claim → Klick führt zur Startseite */}
+            {/* Verbindender Claim (Klick → Startseite) */}
             <div className="hidden xl:flex xl:flex-1 xl:items-center xl:justify-end">
               <Link
                 to="/"
-                className="group inline-flex flex-col items-end rounded-lg px-3 py-2 text-right transition-colors hover:bg-white/60"
+                className="group flex flex-col items-end py-1 text-right"
                 aria-label="Startseite Senecasa AG – PFLEGT LÄBE IM DORF UND AM SEE"
               >
-                <span className="text-xs font-semibold tracking-wider text-[#525450] uppercase">
+                <span className="text-xs font-medium tracking-[0.14em] text-[#575752] uppercase">
                   {COMPANY_INFO.name}
                 </span>
-                <span className="mt-0.5 text-sm font-bold tracking-wide text-[#1B7576] group-hover:text-[#21211F]">
+                <span className="mt-0.5 text-[15px] font-medium tracking-[0.06em] text-[#21211F] transition-colors group-hover:text-[#C9731A]">
                   {COMPANY_INFO.claim}
                 </span>
-                <span className="mt-1 h-0.5 w-24 rounded-full bg-[#BED73B]" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -120,16 +115,16 @@ export default function Header() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
-              className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2 rounded-lg border border-[#9FA4A5] bg-white px-4 py-2 text-base font-semibold text-[#21211F] shadow-2xs transition-colors hover:border-[#1B7576] hover:bg-[#F8F8F6]"
+              className="inline-flex min-h-[46px] min-w-[46px] items-center justify-center gap-2 rounded-[3px] border border-[#B9B7AE] bg-white px-4 py-2 text-[15px] font-medium text-[#21211F] transition-colors hover:border-[#21211F]"
             >
               {mobileOpen ? (
                 <>
-                  <X className="h-5 w-5 text-[#1B7576]" aria-hidden="true" />
+                  <X className="h-5 w-5" aria-hidden="true" />
                   <span>Schliessen</span>
                 </>
               ) : (
                 <>
-                  <Menu className="h-5 w-5 text-[#1B7576]" aria-hidden="true" />
+                  <Menu className="h-5 w-5" aria-hidden="true" />
                   <span>Menü</span>
                 </>
               )}
@@ -137,42 +132,39 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Kompakter Claim-Streifen für Tablet/Mobile */}
-        <div className="flex items-center justify-between border-t border-[#D4D7D8]/80 py-1.5 xl:hidden">
+        {/* Kompakter Claim für Tablet/Mobile */}
+        <div className="flex items-center justify-between border-t border-[#DCDAD2] py-1.5 xl:hidden">
           <Link
             to="/"
-            className="inline-flex min-h-[36px] items-center gap-2 text-xs font-bold tracking-wide text-[#1B7576] hover:text-[#21211F] sm:text-sm"
+            className="inline-flex min-h-[34px] items-center text-xs font-medium tracking-[0.08em] text-[#21211F] hover:text-[#C9731A] sm:text-[13px]"
           >
-            <span className="inline-block h-2 w-2 rounded-full bg-[#F89728]" aria-hidden="true" />
-            <span>{COMPANY_INFO.claim}</span>
+            {COMPANY_INFO.claim}
           </Link>
-          <span className="hidden text-xs font-medium text-[#525450] sm:inline">
-            {COMPANY_INFO.name}
-          </span>
+          <span className="hidden text-xs text-[#575752] sm:inline">{COMPANY_INFO.name}</span>
         </div>
       </div>
 
-      {/* Desktop-Navigationsleiste sauber auf/unter der grauen Header-Fläche */}
+      {/* Desktop-Navigationsleiste: ruhig, weiss, klare Abstände */}
       <nav
         ref={navRef}
         aria-label="Hauptnavigation"
-        className="hidden border-t border-[#D4D7D8] bg-white/95 lg:block"
+        className="hidden border-t border-[#DCDAD2] bg-white lg:block"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <ul className="flex items-center gap-1 py-1.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
+          <ul className="flex items-center gap-1">
             {NAVIGATION_ITEMS.map((item) => {
               const hasChildren = item.children && item.children.length > 0;
               const active = isSectionActive(item);
 
               if (!hasChildren) {
                 return (
-                  <li key={item.id} className="ml-2">
+                  <li key={item.id} className="ml-3 py-2">
                     <NavLink
                       to={item.path}
-                      className={`inline-flex min-h-[44px] items-center rounded-lg px-5 py-2 text-base font-bold transition-colors ${
+                      className={`inline-flex min-h-[44px] items-center rounded-[3px] px-5 py-2 text-[15px] font-medium tracking-[0.03em] transition-colors ${
                         active
-                          ? 'bg-[#1B7576] text-white'
-                          : 'bg-[#F89728] text-[#21211F] hover:bg-[#E58315]'
+                          ? 'bg-[#235D5E] text-white'
+                          : 'bg-[#C9731A] text-white hover:bg-[#AE6112]'
                       }`}
                     >
                       {item.label}
@@ -194,10 +186,10 @@ export default function Header() {
                   <div className="flex items-center">
                     <Link
                       to={item.path}
-                      className={`inline-flex min-h-[44px] items-center rounded-l-lg px-3.5 py-2 text-base font-semibold transition-colors ${
+                      className={`inline-flex min-h-[54px] items-center border-b-2 px-3 py-2 text-[15px] font-medium tracking-[0.02em] transition-colors ${
                         active
-                          ? 'bg-[#EAF4F4] text-[#1B7576]'
-                          : 'text-[#21211F] hover:bg-[#F8F8F6] hover:text-[#1B7576]'
+                          ? 'border-[#C9731A] text-[#21211F]'
+                          : 'border-transparent text-[#21211F] hover:text-[#738832]'
                       }`}
                     >
                       {item.label}
@@ -215,35 +207,29 @@ export default function Header() {
                       }}
                       aria-expanded={isOpen}
                       aria-label={`Untermenü ${item.label} öffnen`}
-                      className={`inline-flex min-h-[44px] items-center rounded-r-lg px-1.5 py-2 transition-colors ${
-                        active
-                          ? 'bg-[#EAF4F4] text-[#1B7576]'
-                          : 'text-[#525450] hover:bg-[#F8F8F6] hover:text-[#1B7576]'
-                      }`}
+                      className="inline-flex min-h-[54px] items-center px-1 text-[#575752] transition-colors hover:text-[#21211F]"
                     >
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-150 ${
-                          isOpen ? 'rotate-180 text-[#F89728]' : ''
+                          isOpen ? 'rotate-180 text-[#C9731A]' : ''
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                   </div>
 
-                  {/* Dropdown-Panel (kompaktes 2-Spalten-Grid bei vielen Unterpunkten) */}
                   {isOpen && (
                     <div
-                      className={`absolute left-0 top-full z-50 pt-1 ${
-                        isWideDropdown ? 'w-[580px]' : 'w-80'
+                      className={`absolute left-0 top-full z-50 ${
+                        isWideDropdown ? 'w-[540px]' : 'w-72'
                       }`}
                     >
-                      <div className="max-h-[75vh] overflow-y-auto rounded-xl border border-[#D4D7D8] bg-white shadow-lg">
-                        <div className="h-1 bg-[#BED73B]" aria-hidden="true" />
+                      <div className="max-h-[75vh] overflow-y-auto border border-[#DCDAD2] bg-white shadow-sm">
                         <ul
                           className={
                             isWideDropdown
-                              ? 'grid grid-cols-2 divide-x divide-y divide-[#F0F1EE]'
-                              : 'divide-y divide-[#F0F1EE] py-1'
+                              ? 'grid grid-cols-2 divide-y divide-[#ECECE8]'
+                              : 'divide-y divide-[#ECECE8]'
                           }
                         >
                           {item.children.map((child) => (
@@ -251,21 +237,14 @@ export default function Header() {
                               <NavLink
                                 to={child.path}
                                 className={({ isActive: childActive }) =>
-                                  `block h-full px-4 py-3 transition-colors ${
+                                  `flex min-h-[48px] items-center px-5 py-3 text-[15px] leading-snug transition-colors ${
                                     childActive
-                                      ? 'bg-[#FEF4E7] text-[#21211F]'
-                                      : 'hover:bg-[#F8F8F6]'
+                                      ? 'bg-[#F7F6F2] font-medium text-[#C9731A]'
+                                      : 'text-[#21211F] hover:bg-[#F7F6F2] hover:text-[#738832]'
                                   }`
                                 }
                               >
-                                <span className="block text-[15px] font-semibold leading-snug text-[#21211F]">
-                                  {child.label}
-                                </span>
-                                {child.description && (
-                                  <span className="mt-1 block text-xs leading-snug text-[#525450]">
-                                    {child.description}
-                                  </span>
-                                )}
+                                {child.label}
                               </NavLink>
                             </li>
                           ))}
@@ -278,48 +257,42 @@ export default function Header() {
             })}
           </ul>
 
-          {/* Ruhiger Telefon-Direkthinweis */}
-          <div className="hidden items-center gap-4 text-sm text-[#525450] xl:flex">
+          {/* Ruhige Telefonnummer rechts (analog bad-ammannsegg.ch) */}
+          <div className="hidden items-center text-[14px] text-[#575752] xl:flex">
             <a
               href={LOCATIONS.iffwil.address.phoneHref}
-              className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-[#21211F] hover:text-[#1B7576]"
+              className="inline-flex min-h-[44px] items-center font-medium text-[#738832] transition-colors hover:text-[#21211F]"
             >
-              <Phone className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
-              <span>Iffwil: {LOCATIONS.iffwil.address.phone}</span>
+              T {LOCATIONS.iffwil.address.phone}
             </a>
           </div>
         </div>
       </nav>
 
-      {/* Mobiles barrierefreies Drawer-Menü */}
+      {/* Mobiles Drawer-Menü */}
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="max-h-[calc(100vh-110px)] overflow-y-auto border-t border-[#D4D7D8] bg-white shadow-xl lg:hidden"
+          className="max-h-[calc(100vh-116px)] overflow-y-auto border-t border-[#DCDAD2] bg-white lg:hidden"
         >
-          <nav aria-label="Mobile Navigation" className="mx-auto max-w-3xl px-4 py-4">
-            <div className="mb-3">
-              <Link
-                to="/"
-                className="flex min-h-[48px] items-center justify-between rounded-lg bg-[#F8F8F6] px-4 py-3 text-base font-bold text-[#1B7576]"
-              >
-                <span>Startseite</span>
-                <span className="text-xs font-semibold text-[#525450]">Senecasa AG</span>
-              </Link>
-            </div>
-
-            <ul className="space-y-2">
+          <nav aria-label="Mobile Navigation" className="mx-auto max-w-2xl px-5 py-5">
+            <ul className="divide-y divide-[#ECECE8]">
+              <li>
+                <Link
+                  to="/"
+                  className="flex min-h-[50px] items-center text-[16px] font-medium text-[#21211F] hover:text-[#C9731A]"
+                >
+                  Startseite
+                </Link>
+              </li>
               {NAVIGATION_ITEMS.map((item) => {
                 const hasChildren = item.children && item.children.length > 0;
                 const expanded = expandedMobileGroup === item.id;
 
                 if (!hasChildren) {
                   return (
-                    <li key={item.id} className="pt-2">
-                      <Link
-                        to={item.path}
-                        className="btn-primary w-full justify-center text-center"
-                      >
+                    <li key={item.id} className="pt-4">
+                      <Link to={item.path} className="btn-amber w-full justify-center">
                         {item.label}
                       </Link>
                     </li>
@@ -327,29 +300,24 @@ export default function Header() {
                 }
 
                 return (
-                  <li
-                    key={item.id}
-                    className="overflow-hidden rounded-lg border border-[#E2E3DF] bg-white"
-                  >
+                  <li key={item.id}>
                     <div className="flex items-center justify-between">
                       <Link
                         to={item.path}
-                        className="flex min-h-[50px] flex-1 items-center px-4 py-3 text-base font-bold text-[#21211F] hover:text-[#1B7576]"
+                        className="flex min-h-[50px] flex-1 items-center text-[16px] font-medium text-[#21211F]"
                       >
                         {item.label}
                       </Link>
                       <button
                         type="button"
-                        onClick={() =>
-                          setExpandedMobileGroup(expanded ? null : item.id)
-                        }
+                        onClick={() => setExpandedMobileGroup(expanded ? null : item.id)}
                         aria-expanded={expanded}
                         aria-label={`${item.label} Unterpunkte ${expanded ? 'zuklappen' : 'aufklappen'}`}
-                        className="flex min-h-[50px] min-w-[54px] items-center justify-center border-l border-[#E2E3DF] bg-[#F8F8F6] text-[#1B7576]"
+                        className="flex min-h-[50px] min-w-[50px] items-center justify-center text-[#575752]"
                       >
                         <ChevronDown
                           className={`h-5 w-5 transition-transform ${
-                            expanded ? 'rotate-180 text-[#F89728]' : ''
+                            expanded ? 'rotate-180 text-[#C9731A]' : ''
                           }`}
                           aria-hidden="true"
                         />
@@ -357,12 +325,12 @@ export default function Header() {
                     </div>
 
                     {expanded && (
-                      <ul className="divide-y divide-[#F0F1EE] border-t border-[#E2E3DF] bg-[#F8F8F6]">
+                      <ul className="mb-3 ml-3 border-l border-[#DCDAD2] pl-4">
                         {item.children.map((child) => (
                           <li key={child.path}>
                             <Link
                               to={child.path}
-                              className="flex min-h-[48px] items-center px-5 py-3 text-base font-medium text-[#21211F] hover:bg-[#FEF4E7] hover:text-[#1B7576]"
+                              className="flex min-h-[44px] items-center py-1.5 text-[15px] text-[#575752] hover:text-[#C9731A]"
                             >
                               {child.label}
                             </Link>
@@ -375,22 +343,19 @@ export default function Header() {
               })}
             </ul>
 
-            {/* Direkte Telefonnummern im mobilen Menü */}
-            <div className="mt-5 grid grid-cols-1 gap-2 rounded-lg bg-[#EAF4F4] p-4 sm:grid-cols-2">
-              <a
-                href={LOCATIONS.iffwil.address.phoneHref}
-                className="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#1B7576]"
-              >
-                <Phone className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
-                <span>Iffwil: {LOCATIONS.iffwil.address.phone}</span>
-              </a>
-              <a
-                href={LOCATIONS.moosseedorf.address.phoneHref}
-                className="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#1B7576]"
-              >
-                <Phone className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
-                <span>Moosseedorf: {LOCATIONS.moosseedorf.address.phone}</span>
-              </a>
+            <div className="mt-6 border-t border-[#DCDAD2] pt-4 text-sm text-[#575752]">
+              <p>
+                Seniorenhof Iffwil:{' '}
+                <a href={LOCATIONS.iffwil.address.phoneHref} className="font-medium text-[#21211F] underline">
+                  {LOCATIONS.iffwil.address.phone}
+                </a>
+              </p>
+              <p className="mt-1">
+                Seniorenhuus Moosseedorf:{' '}
+                <a href={LOCATIONS.moosseedorf.address.phoneHref} className="font-medium text-[#21211F] underline">
+                  {LOCATIONS.moosseedorf.address.phone}
+                </a>
+              </p>
             </div>
           </nav>
         </div>

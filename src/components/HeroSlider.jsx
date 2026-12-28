@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { HERO_SLIDES, LOCATIONS } from '../data/locations';
 
 export default function HeroSlider() {
@@ -11,7 +11,7 @@ export default function HeroSlider() {
     if (isPaused) return undefined;
     const timer = window.setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6500);
+    }, 7000);
     return () => window.clearInterval(timer);
   }, [isPaused]);
 
@@ -29,17 +29,16 @@ export default function HeroSlider() {
     <section
       aria-label="Willkommen bei der Senecasa AG"
       aria-roledescription="carousel"
-      className="relative overflow-hidden bg-[#21211F]"
+      className="relative overflow-hidden bg-[#2A2A27]"
     >
-      {/* Bilder mit ruhiger Überblendung */}
-      <div className="relative min-h-[480px] w-full sm:min-h-[540px] lg:min-h-[600px]">
+      <div className="relative min-h-[460px] w-full sm:min-h-[520px] lg:min-h-[580px]">
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === currentIndex;
           return (
             <div
               key={slide.id}
               aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
                 isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
               }`}
             >
@@ -49,55 +48,53 @@ export default function HeroSlider() {
                 style={{ objectPosition: slide.objectPosition }}
                 className="h-full w-full object-cover"
               />
-              {/* Ruhige, gleichmässige Abdunkelung für hohen Kontrast und klare Lesbarkeit */}
+              {/* Ruhige, gleichmässige Abdunkelung ohne harte Kanten */}
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#21211F]/80 via-[#21211F]/45 to-[#21211F]/25"
+                className="absolute inset-0 bg-[#21211F]/48"
                 aria-hidden="true"
               />
             </div>
           );
         })}
 
-        {/* Text- & Button-Bereich */}
-        <div className="relative z-10 mx-auto flex min-h-[480px] max-w-7xl flex-col justify-end px-4 pb-16 pt-20 sm:min-h-[540px] sm:px-6 lg:min-h-[600px] lg:px-8 lg:pb-20">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#BED73B] px-4 py-1.5 text-sm font-bold text-[#21211F] shadow-xs">
+        {/* Ruhiger, offener Textblock */}
+        <div className="relative z-10 mx-auto flex min-h-[460px] max-w-6xl flex-col justify-end px-5 pb-20 pt-20 sm:min-h-[520px] sm:px-8 lg:min-h-[580px] lg:pb-24">
+          <div className="max-w-2xl">
+            <p className="text-[13px] font-medium tracking-[0.16em] text-white/90 uppercase">
               {activeSlide.eyebrow}
-            </span>
+            </p>
+            <span className="mt-3 block h-px w-20 bg-[#F89728]" aria-hidden="true" />
 
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white drop-shadow-xs sm:text-5xl lg:text-[3.35rem] lg:leading-[1.15]">
+            <h1 className="mt-5 text-3xl font-light tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]">
               {activeSlide.headline}
             </h1>
 
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/95 sm:text-xl">
+            <p className="mt-4 max-w-xl text-lg font-light leading-relaxed text-white/95 sm:text-[1.2rem]">
               {activeSlide.subline}
             </p>
 
-            {/* Zwei klare Hauptbuttons für beide Standorte */}
+            {/* Zwei klare, ruhige Standort-Buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to={`/standorte/${LOCATIONS.iffwil.slug}`}
-                className="btn-primary shadow-sm"
+                className="btn-amber"
               >
-                <span>Seniorenhof Iffwil</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                Seniorenhof Iffwil
               </Link>
               <Link
                 to={`/standorte/${LOCATIONS.moosseedorf.slug}`}
-                className="btn-petrol border-2 border-white/80 shadow-sm"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[3px] border border-white/85 bg-[#21211F]/45 px-6 py-3 text-[0.95rem] font-medium tracking-[0.02em] text-white transition-colors hover:bg-white hover:text-[#21211F]"
               >
-                <span>Seniorenhuus Moosseedorf</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                Seniorenhuus Moosseedorf
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Gut sichtbare, seniorenfreundliche Slider-Steuerung (Pfeile, Pause/Play, Punkte) */}
+        {/* Zurückhaltende, gut erreichbare Slider-Steuerung */}
         <div className="absolute bottom-4 left-0 right-0 z-20">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            {/* Slide-Indikatoren */}
-            <div className="flex items-center gap-2.5" role="tablist" aria-label="Bildauswahl">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
+            <div className="flex items-center gap-2" role="tablist" aria-label="Bildauswahl">
               {HERO_SLIDES.map((slide, index) => {
                 const isSelected = index === currentIndex;
                 return (
@@ -108,13 +105,13 @@ export default function HeroSlider() {
                     aria-selected={isSelected}
                     aria-label={`Bild ${index + 1}: ${slide.headline}`}
                     onClick={() => setCurrentIndex(index)}
-                    className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full focus-visible:outline-white`}
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center focus-visible:outline-white"
                   >
                     <span
-                      className={`block h-3 rounded-full transition-all ${
+                      className={`block h-[3px] transition-all ${
                         isSelected
-                          ? 'w-9 bg-[#F89728]'
-                          : 'w-3 bg-white/75 hover:bg-white'
+                          ? 'w-10 bg-[#F89728]'
+                          : 'w-5 bg-white/55 hover:bg-white/90'
                       }`}
                     />
                   </button>
@@ -122,22 +119,21 @@ export default function HeroSlider() {
               })}
             </div>
 
-            {/* Pause / Pfeile */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setIsPaused((prev) => !prev)}
                 aria-label={isPaused ? 'Bildwechsel fortsetzen' : 'Bildwechsel pausieren'}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[#21211F]/75 px-3.5 py-2 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-[#21211F]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] bg-[#21211F]/65 px-3.5 py-2 text-sm font-normal text-white transition-colors hover:bg-[#21211F]/90"
               >
                 {isPaused ? (
                   <>
-                    <Play className="h-4 w-4 text-[#BED73B]" aria-hidden="true" />
+                    <Play className="h-4 w-4" aria-hidden="true" />
                     <span className="hidden sm:inline">Abspielen</span>
                   </>
                 ) : (
                   <>
-                    <Pause className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
+                    <Pause className="h-4 w-4" aria-hidden="true" />
                     <span className="hidden sm:inline">Pause</span>
                   </>
                 )}
@@ -147,7 +143,7 @@ export default function HeroSlider() {
                 type="button"
                 onClick={goPrevious}
                 aria-label="Vorheriges Bild"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[#21211F]/75 text-white transition-colors hover:bg-[#21211F]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[3px] bg-[#21211F]/65 text-white transition-colors hover:bg-[#21211F]/90"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -156,7 +152,7 @@ export default function HeroSlider() {
                 type="button"
                 onClick={goNext}
                 aria-label="Nächstes Bild"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[#21211F]/75 text-white transition-colors hover:bg-[#21211F]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[3px] bg-[#21211F]/65 text-white transition-colors hover:bg-[#21211F]/90"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>

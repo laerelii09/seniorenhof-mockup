@@ -1,55 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  /* Logofarben & Markenpalette Senecasa AG */
-  --color-orange: #F89728;
-  --color-orange-hover: #E58315;
-  --color-orange-soft: #FEF4E7;
-  --color-orange-dark: #A65604;
+  /* Ruhige, natürliche Farbpalette auf Basis der Senecasa-Logofarben */
+  --color-bg: #FFFFFF;
+  --color-bg-warm: #F7F6F2;
+  --color-header: #ECECE8;
+  --color-footer: #F1F0EB;
 
-  --color-green: #BED73B;
-  --color-green-dark: #4B5B0E;
-  --color-green-soft: #F4F8E0;
+  --color-ink: #21211F;
+  --color-ink-soft: #575752;
+  --color-line: #DCDAD2;
+  --color-line-strong: #B9B7AE;
 
-  --color-petrol: #1B7576;
-  --color-petrol-hover: #145B5C;
-  --color-petrol-soft: #EAF4F4;
+  /* Abgetöntes, warmes Bernstein-Orange (aus #F89728) */
+  --color-amber: #C9731A;
+  --color-amber-hover: #AE6112;
+  --color-amber-tint: #F8EFE4;
+  --color-brand-orange: #F89728;
 
-  --color-yellow: #FAE612;
-  --color-red: #ED1C24;
+  /* Ruhiges, natürliches Salbei-/Olivgrün (aus #BED73B) */
+  --color-olive: #738832;
+  --color-olive-soft: #96AA49;
+  --color-olive-tint: #F2F5E9;
+  --color-brand-green: #BED73B;
 
-  --color-grey: #9FA4A5;
-  --color-header-bg: #EAEAEA;
-  --color-header-border: #D4D7D8;
+  /* Ruhiges Petrol für seriöse Akzente & Fokus */
+  --color-petrol: #235D5E;
+  --color-petrol-hover: #1A4849;
 
-  --color-text: #21211F;
-  --color-text-muted: #525450;
-  --color-surface: #FFFFFF;
-  --color-surface-warm: #F8F8F6;
-  --color-border: #E2E3DF;
+  /* Zurückhaltendes Rot nur für Fehlermeldungen */
+  --color-error: #B91C1C;
 }
 
 @layer base {
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 18px;
-    line-height: 1.65;
-    color: var(--color-text);
-    background-color: var(--color-surface);
+    line-height: 1.68;
+    color: var(--color-ink);
+    background-color: var(--color-bg);
     scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--color-surface);
-    color: var(--color-text);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-weight: 400;
   }
 
   h1, h2, h3, h4 {
-    color: var(--color-text);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
 
   a:focus-visible,
@@ -57,76 +61,111 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 3px solid var(--color-petrol);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-petrol);
+    outline-offset: 3px;
   }
 }
 
-/* Seniorenfreundliche, grosse Klickflächen */
-.btn-primary {
+/* Ruhige, redaktionelle Linien & typografische Elemente (angelehnt an bad-ammannsegg.ch) */
+.editorial-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+
+.editorial-rule {
+  display: block;
+  width: 96px;
+  height: 1px;
+  background-color: var(--color-line-strong);
+}
+
+.editorial-rule--amber {
+  background-color: var(--color-amber);
+}
+
+.editorial-rule--olive {
+  background-color: var(--color-olive-soft);
+}
+
+/* Ruhige, gut lesbare Buttons ohne künstliche Schatten oder Pill-Formen */
+.btn-amber {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
   min-height: 48px;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  background-color: var(--color-orange);
-  color: var(--color-text);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.3;
-  transition: background-color 150ms ease, transform 150ms ease;
+  border-radius: 3px;
+  background-color: var(--color-amber);
+  color: #FFFFFF;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: background-color 180ms ease;
 }
 
-.btn-primary:hover {
-  background-color: var(--color-orange-hover);
+.btn-amber:hover {
+  background-color: var(--color-amber-hover);
 }
 
 .btn-petrol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
   min-height: 48px;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
+  border-radius: 3px;
   background-color: var(--color-petrol);
   color: #FFFFFF;
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.3;
-  transition: background-color 150ms ease;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: background-color 180ms ease;
 }
 
 .btn-petrol:hover {
   background-color: var(--color-petrol-hover);
 }
 
-.btn-outline {
+.btn-line {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
   min-height: 48px;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  border: 2px solid var(--color-petrol);
-  background-color: #FFFFFF;
-  color: var(--color-petrol);
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.3;
-  transition: background-color 150ms ease, color 150ms ease;
+  border-radius: 3px;
+  border: 1px solid var(--color-ink);
+  background-color: transparent;
+  color: var(--color-ink);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
-.btn-outline:hover {
-  background-color: var(--color-petrol);
+.btn-line:hover {
+  background-color: var(--color-ink);
   color: #FFFFFF;
 }
 
-/* Dezenter Marken-Akzentstreifen in Orange & Grün */
-.brand-accent-bar {
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-orange) 0%, var(--color-orange) 55%, var(--color-green) 55%, var(--color-green) 100%);
+/* Feiner redaktioneller Weiter-Link mit schmalem Pfeil */
+.text-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition: color 180ms ease;
+}
+
+.text-arrow-link:hover {
+  color: var(--color-amber);
 }

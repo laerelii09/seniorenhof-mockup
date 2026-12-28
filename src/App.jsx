@@ -12,23 +12,21 @@ import LegalPage from './pages/LegalPage';
 
 function NotFoundPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-      <span className="inline-block rounded-full bg-[#FEF4E7] px-4 py-1 text-sm font-bold text-[#A65604]">
-        Seite nicht gefunden
-      </span>
-      <h1 className="mt-4 text-3xl font-extrabold text-[#1B7576] sm:text-4xl">
-        Diese Seite existiert leider nicht
+    <div className="mx-auto max-w-3xl px-5 py-24 sm:px-8">
+      <span className="editorial-label">Seite nicht gefunden</span>
+      <h1 className="mt-3 text-3xl font-light text-[#21211F] sm:text-4xl">
+        Diese Seite wurde leider nicht gefunden
       </h1>
-      <p className="mt-3 text-lg text-[#525450]">
-        Möglicherweise wurde der Link geändert. Über unsere Startseite finden Sie schnell zum
-        gesuchten Angebot.
+      <span className="editorial-rule editorial-rule--amber mt-6" aria-hidden="true" />
+      <p className="mt-6 text-[17px] text-[#575752]">
+        Über die Startseite gelangen Sie wieder zu allen Angeboten und Standorten.
       </p>
-      <div className="mt-8 flex flex-wrap justify-center gap-4">
-        <Link to="/" className="btn-primary">
+      <div className="mt-8 flex flex-wrap gap-4">
+        <Link to="/" className="btn-amber">
           Zur Startseite
         </Link>
-        <Link to="/kontakt" className="btn-outline">
-          Kontakt aufnehmen
+        <Link to="/kontakt" className="btn-line">
+          Kontakt
         </Link>
       </div>
     </div>

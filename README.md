@@ -7,7 +7,7 @@ Dieses Repository enthält das **klickbare, responsive React-Mockup** für die N
 - **Seniorenhof Iffwil** (*PFLEGT LÄBE IM DORF IFFWIL*) – Dorf 18, 3305 Iffwil · Tel. 031 761 09 55
 - **Seniorenhuus Moosseedorf** (*PFLEGT LÄBE AM MOOSSEE*) – Badweg 5, 3302 Moosseedorf · Tel. 031 859 57 34
 
-Das Mockup orientiert sich an einem ruhigen, vertrauenswürdigen und seniorenfreundlichen Design: klare Kontraste (WCAG AA/AAA), gut lesbare Typografie (ab 18 px Fliesstext), grosse Klickflächen (mind. 44×44 px), Schweizer Rechtschreibung (`ss` statt `ß`), grauer Header mit beiden bestehenden SVG-Logos sowie die Hauptfarben **Orange (`#F89728`)**, **Grün (`#BED73B`)** und **Petrol (`#1B7576`)**.
+Das Mockup setzt auf einen ruhigen, bodenständigen Schweizer Auftritt mit viel Weissraum, klaren Linien, grossen authentischen Fotos, gut lesbarer Typografie (*Work Sans* ab 18 px), grossen Klickflächen (mind. 44×44 px) und Schweizer Rechtschreibung (`ss` statt `ß`). Die bestehenden Logofarben **Orange** und **Grün** werden warm und zurückhaltend als Akzente (Bernstein-Orange `#C9731A`, natürliches Salbei-/Olivgrün `#738832`) auf Naturweiss (`#FFFFFF` / `#F7F6F2`) und dem ruhigen grauen Header (`#ECECE8`) eingesetzt.
 
 ---
 

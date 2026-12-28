@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Briefcase, CalendarDays, CheckCircle2, MapPin, Newspaper } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SectionTabs from '../components/SectionTabs';
+import ThinArrow from '../components/ThinArrow';
 import { EVENTS, FREE_OFFERS, JOB_OPENINGS, NEWS_ITEMS } from '../data/content';
 
 const TABS = [
@@ -12,37 +12,31 @@ const TABS = [
   { label: 'Freie Angebote', path: '/aktuelles/freie-angebote' },
 ];
 
-const STATUS_BADGE = {
-  green: 'bg-[#F4F8E0] text-[#4B5B0E] ring-[#BED73B]',
-  orange: 'bg-[#FEF4E7] text-[#A65604] ring-[#F89728]/60',
-  petrol: 'bg-[#EAF4F4] text-[#1B7576] ring-[#1B7576]/40',
-};
-
 export default function AktuellesPage({ section = 'uebersicht' }) {
   const headerConfig = {
     uebersicht: {
-      title: 'Aktuelles aus Iffwil & Moosseedorf',
-      lead: 'Neuigkeiten aus dem Alltag, kommende Veranstaltungen, freie Zimmer und offene Stellen auf einen Blick.',
+      title: 'Aktuelles',
+      lead: 'Neuigkeiten aus beiden Häusern, kommende Termine, freie Zimmer und offene Stellen.',
       crumb: 'Aktuelles',
     },
     news: {
-      title: 'News & Einblicke',
-      lead: 'Authentische Momente, Rückblicke auf Feste und Geschichten aus unseren Hausgemeinschaften.',
+      title: 'News aus dem Alltag',
+      lead: 'Kleine Berichte und Rückblicke aus dem Seniorenhof Iffwil und dem Seniorenhuus Moosseedorf.',
       crumb: 'News',
     },
     veranstaltungen: {
-      title: 'Veranstaltungen & Termine',
-      lead: 'Begegnungen sind das Herzstück unserer Häuser – Gäste, Angehörige und Nachbarn sind jederzeit willkommen.',
+      title: 'Veranstaltungen',
+      lead: 'Kaffee am Mittwoch, Musik in der Stube und Tage der offenen Tür – Angehörige und Gäste aus dem Dorf sind willkommen.',
       crumb: 'Veranstaltungen',
     },
     'freie-stellen': {
       title: 'Freie Stellen',
-      lead: 'Verstärken Sie unser engagiertes Team im Seniorenhof Iffwil oder im Seniorenhuus Moosseedorf.',
+      lead: 'Offene Positionen in Pflege, Betreuung, Hauswirtschaft und Küche.',
       crumb: 'Freie Stellen',
     },
     'freie-angebote': {
-      title: 'Freie Angebote & Plätze',
-      lead: 'Aktuelle Verfügbarkeiten für Pflegestudios, Betreutes Wohnen, Ferienzimmer und Tagesgastplätze.',
+      title: 'Freie Angebote',
+      lead: 'Hier sehen Sie, welche Zimmer, Wohnungen und Tagesgastplätze zurzeit frei sind.',
       crumb: 'Freie Angebote',
     },
   };
@@ -63,47 +57,39 @@ export default function AktuellesPage({ section = 'uebersicht' }) {
       />
       <SectionTabs items={TABS} ariaLabel="Unterseiten Aktuelles" />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
         {/* NEWS */}
         {(section === 'uebersicht' || section === 'news') && (
-          <section className="mb-16">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <h2 className="flex items-center gap-2.5 text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-                <Newspaper className="h-7 w-7 text-[#F89728]" aria-hidden="true" />
-                <span>Neuigkeiten aus unseren Häusern</span>
-              </h2>
+          <section className="mb-20">
+            <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#DCDAD2] pb-4">
+              <h2 className="text-2xl font-light text-[#21211F] sm:text-3xl">Neuigkeiten</h2>
               {section === 'uebersicht' && (
-                <Link
-                  to="/aktuelles/news"
-                  className="text-base font-bold text-[#1B7576] hover:underline"
-                >
-                  Alle News →
+                <Link to="/aktuelles/news" className="text-arrow-link text-[15px]">
+                  <span>Alle Beiträge</span>
+                  <ThinArrow className="h-3 w-10" />
                 </Link>
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div className="divide-y divide-[#DCDAD2]">
               {(section === 'uebersicht' ? NEWS_ITEMS.slice(0, 2) : NEWS_ITEMS).map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col overflow-hidden rounded-xl border border-[#E2E3DF] bg-white shadow-2xs"
+                  className="grid grid-cols-1 items-start gap-8 py-10 first:pt-2 md:grid-cols-12"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-60 w-full object-cover"
-                  />
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex flex-wrap items-center gap-2 text-sm">
-                      <span className="rounded-full bg-[#F4F8E0] px-3 py-0.5 font-bold text-[#4B5B0E]">
-                        {item.category}
-                      </span>
-                      <span className="font-medium text-[#525450]">{item.date}</span>
-                      <span className="text-[#9FA4A5]">·</span>
-                      <span className="font-medium text-[#1B7576]">{item.location}</span>
-                    </div>
-                    <h3 className="mt-3 text-xl font-bold text-[#21211F]">{item.title}</h3>
-                    <p className="mt-3 text-base leading-relaxed text-[#525450]">
+                  <div className="md:col-span-5">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-56 w-full object-cover sm:h-64"
+                    />
+                  </div>
+                  <div className="md:col-span-7">
+                    <p className="text-[13px] tracking-[0.08em] text-[#738832] uppercase">
+                      {item.date} · {item.location} · {item.category}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-normal text-[#21211F]">{item.title}</h3>
+                    <p className="mt-3 text-[17px] leading-relaxed text-[#575752]">
                       {section === 'news' ? item.content : item.excerpt}
                     </p>
                   </div>
@@ -115,42 +101,42 @@ export default function AktuellesPage({ section = 'uebersicht' }) {
 
         {/* VERANSTALTUNGEN */}
         {(section === 'uebersicht' || section === 'veranstaltungen') && (
-          <section className="mb-16">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <h2 className="flex items-center gap-2.5 text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-                <CalendarDays className="h-7 w-7 text-[#F89728]" aria-hidden="true" />
-                <span>Kommende Veranstaltungen</span>
+          <section className="mb-20">
+            <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#DCDAD2] pb-4">
+              <h2 className="text-2xl font-light text-[#21211F] sm:text-3xl">
+                Kommende Veranstaltungen
               </h2>
               {section === 'uebersicht' && (
-                <Link
-                  to="/aktuelles/veranstaltungen"
-                  className="text-base font-bold text-[#1B7576] hover:underline"
-                >
-                  Alle Termine →
+                <Link to="/aktuelles/veranstaltungen" className="text-arrow-link text-[15px]">
+                  <span>Alle Termine</span>
+                  <ThinArrow className="h-3 w-10" />
                 </Link>
               )}
             </div>
 
-            <div className="space-y-4">
+            <div className="divide-y divide-[#DCDAD2]">
               {EVENTS.map((evt) => (
                 <article
                   key={evt.id}
-                  className="flex flex-col justify-between gap-4 rounded-xl border border-[#E2E3DF] bg-[#F8F8F6] p-6 md:flex-row md:items-center"
+                  className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-baseline"
                 >
-                  <div className="max-w-3xl">
-                    <p className="text-sm font-bold text-[#A65604]">
-                      {evt.date} · {evt.time}
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold text-[#21211F]">{evt.title}</h3>
-                    <p className="mt-2 text-base text-[#525450]">{evt.description}</p>
-                    <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B7576]">
-                      <MapPin className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
-                      {evt.location}
-                    </p>
+                  <div className="md:col-span-4">
+                    <p className="text-[15px] font-medium text-[#C9731A]">{evt.date}</p>
+                    <p className="text-[14px] text-[#575752]">{evt.time}</p>
                   </div>
-                  <Link to="/kontakt" className="btn-outline shrink-0">
-                    <span>Fragen / Anmeldung</span>
-                  </Link>
+                  <div className="md:col-span-6">
+                    <h3 className="text-xl font-medium text-[#21211F]">{evt.title}</h3>
+                    <p className="mt-1.5 text-[16px] text-[#575752]">{evt.description}</p>
+                    <p className="mt-1 text-[14px] text-[#738832]">{evt.location}</p>
+                  </div>
+                  <div className="md:col-span-2 md:text-right">
+                    <Link
+                      to="/kontakt"
+                      className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#21211F] underline decoration-[#B9B7AE] underline-offset-4 hover:text-[#C9731A]"
+                    >
+                      Anfragen
+                    </Link>
+                  </div>
                 </article>
               ))}
             </div>
@@ -159,40 +145,35 @@ export default function AktuellesPage({ section = 'uebersicht' }) {
 
         {/* FREIE ANGEBOTE */}
         {(section === 'uebersicht' || section === 'freie-angebote') && (
-          <section className="mb-16">
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <h2 className="flex items-center gap-2.5 text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-                <CheckCircle2 className="h-7 w-7 text-[#4B5B0E]" aria-hidden="true" />
-                <span>Aktuell freie Angebote</span>
+          <section className="mb-20">
+            <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#DCDAD2] pb-4">
+              <h2 className="text-2xl font-light text-[#21211F] sm:text-3xl">
+                Freie Plätze &amp; Angebote
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="divide-y divide-[#DCDAD2]">
               {FREE_OFFERS.map((offer) => (
                 <article
                   key={offer.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#E2E3DF] bg-white p-6 shadow-2xs"
+                  className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-start"
                 >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-[#1B7576]">{offer.location}</span>
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-bold ring-1 ${
-                          STATUS_BADGE[offer.statusTone] || STATUS_BADGE.green
-                        }`}
-                      >
-                        {offer.status}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 text-xl font-bold text-[#21211F]">{offer.type}</h3>
-                    <p className="mt-2.5 text-base leading-relaxed text-[#525450]">
+                  <div className="md:col-span-4">
+                    <p className="text-[13px] tracking-[0.08em] text-[#738832] uppercase">
+                      {offer.location}
+                    </p>
+                    <p className="mt-1 text-[15px] font-medium text-[#C9731A]">{offer.status}</p>
+                  </div>
+                  <div className="md:col-span-6">
+                    <h3 className="text-xl font-medium text-[#21211F]">{offer.type}</h3>
+                    <p className="mt-2 text-[16px] leading-relaxed text-[#575752]">
                       {offer.details}
                     </p>
                   </div>
-                  <div className="mt-6">
-                    <Link to="/kontakt" className="btn-primary">
-                      <span>Unverbindlich anfragen</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <div className="md:col-span-2 md:text-right">
+                    <Link to="/kontakt" className="text-arrow-link text-[15px]">
+                      <span>Anfragen</span>
+                      <ThinArrow className="h-3 w-8" />
                     </Link>
                   </div>
                 </article>
@@ -204,46 +185,41 @@ export default function AktuellesPage({ section = 'uebersicht' }) {
         {/* FREIE STELLEN */}
         {(section === 'uebersicht' || section === 'freie-stellen') && (
           <section>
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <h2 className="flex items-center gap-2.5 text-2xl font-extrabold text-[#1B7576] sm:text-3xl">
-                <Briefcase className="h-7 w-7 text-[#F89728]" aria-hidden="true" />
-                <span>Aktuelle offene Stellen</span>
-              </h2>
+            <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#DCDAD2] pb-4">
+              <h2 className="text-2xl font-light text-[#21211F] sm:text-3xl">Offene Stellen</h2>
               <Link
                 to="/pflegt-schaffae/arbeitgeberin"
-                className="text-base font-bold text-[#1B7576] hover:underline"
+                className="text-arrow-link text-[15px]"
               >
-                Mehr zu PFLEGT SCHAFFÄ →
+                <span>Zu PFLEGT SCHAFFÄ</span>
+                <ThinArrow className="h-3 w-10" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="divide-y divide-[#DCDAD2]">
               {JOB_OPENINGS.map((job) => (
                 <article
                   key={job.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#E2E3DF] bg-white p-6 shadow-2xs"
+                  className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-start"
                 >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                      <span className="rounded-full bg-[#FEF4E7] px-3 py-1 text-[#A65604]">
-                        {job.pensum}
-                      </span>
-                      <span className="rounded-full bg-[#EAF4F4] px-3 py-1 text-[#1B7576]">
-                        {job.location}
-                      </span>
-                      <span className="rounded-full bg-[#F4F8E0] px-3 py-1 text-[#4B5B0E]">
-                        {job.type}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 text-xl font-bold text-[#21211F]">{job.title}</h3>
-                    <p className="mt-2.5 text-base leading-relaxed text-[#525450]">
+                  <div className="md:col-span-4">
+                    <p className="text-[15px] font-medium text-[#C9731A]">{job.pensum}</p>
+                    <p className="mt-0.5 text-[14px] text-[#575752]">
+                      {job.location} · {job.type}
+                    </p>
+                  </div>
+                  <div className="md:col-span-6">
+                    <h3 className="text-xl font-medium text-[#21211F]">{job.title}</h3>
+                    <p className="mt-2 text-[16px] leading-relaxed text-[#575752]">
                       {job.description}
                     </p>
                   </div>
-                  <div className="mt-6">
-                    <Link to="/kontakt" className="btn-petrol">
-                      <span>Jetzt bewerben / Kontakt aufnehmen</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <div className="md:col-span-2 md:text-right">
+                    <Link
+                      to="/kontakt"
+                      className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#21211F] underline decoration-[#B9B7AE] underline-offset-4 hover:text-[#C9731A]"
+                    >
+                      Bewerben
                     </Link>
                   </div>
                 </article>

@@ -1,16 +1,7 @@
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Award,
-  Briefcase,
-  CheckCircle2,
-  GraduationCap,
-  Heart,
-  Sparkles,
-  Users,
-} from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SectionTabs from '../components/SectionTabs';
+import ThinArrow from '../components/ThinArrow';
 import { JOB_OPENINGS } from '../data/content';
 
 const TABS = [
@@ -26,76 +17,71 @@ const TABS = [
 const CAREER_PAGES = {
   arbeitgeberin: {
     title: 'Die Senecasa AG als Arbeitgeberin',
-    lead: 'Familiäre Teams, flache Hierarchien und eine sinnstiftende Aufgabe, bei der der Mensch wirklich im Mittelpunkt steht.',
-    icon: Award,
+    lead: 'Überschaubare Teams, direkte Absprachen und eine Arbeit, bei der man abends weiss, wofür man sie gemacht hat.',
     body: [
-      'Bei der Senecasa AG arbeiten Sie nicht in einem anonymen Grossbetrieb, sondern in zwei überschaubaren Häusern mit echtem Teamgeist. Man kennt sich, hilft einander und gestaltet den Alltag gemeinsam.',
-      'Wir schätzen Eigenverantwortung, fördern Weiterbildungen und achten auf verlässliche Dienstpläne, damit Beruf, Familie und Freizeit gut zusammenpassen.',
+      'Bei der Senecasa AG arbeiten Sie in kleinen Häusern, in denen man einander kennt und direkt miteinander spricht. Gute Ideen landen nicht in einer Schublade, sondern werden im Team besprochen und umgesetzt.',
+      'Wir achten auf faire Dienstpläne, unterstützen Weiterbildungen und legen Wert auf einen ruhigen, respektvollen Umgang miteinander – in der Pflege genauso wie in Küche, Hauswirtschaft und Büro.',
     ],
     points: [
-      'Herzliche, respektvolle Du-Kultur auf Augenhöhe',
-      'Kurze Entscheidungswege und Mitgestaltungsmöglichkeiten im Alltag',
-      'Zeitgemässe Anstellungsbedingungen und gezielte Weiterbildungsunterstützung',
-      'Kostenlose Parkplätze und gute ÖV-Anbindung in Iffwil und Moosseedorf',
+      'Unkomplizierte, respektvolle Zusammenarbeit in kleinen Teams',
+      'Kurze Entscheidungswege und Mitsprache im Arbeitsalltag',
+      'Zeitgemässe Anstellungsbedingungen und Unterstützung bei Weiterbildungen',
+      'Kostenlose Parkplätze und gute ÖV-Verbindungen nach Iffwil und Moosseedorf',
     ],
   },
   'pensionierte-wiedereinsteigerinnen': {
     title: 'Angebote für Pensionierte oder Wiedereinsteigerinnen',
-    lead: 'Ihre Lebenserfahrung und Fachkompetenz sind unbezahlbar – wir bieten flexible Modelle ganz nach Ihren Möglichkeiten.',
-    icon: Sparkles,
+    lead: 'Erfahrung zählt. Wir bieten kleine, planbare Pensen für Menschen, die wieder einsteigen oder nach der Pensionierung weiter mithelfen möchten.',
     body: [
-      'Sie möchten nach einer Familienpause wieder in die Pflege, Betreuung oder Hauswirtschaft einsteigen? Oder Sie sind frisch pensioniert und haben Lust, mit einem kleinen Pensum weiterhin sinnvoll tätig zu sein?',
-      'Bei uns finden Sie eine sorgfältige Einarbeitung, wertschätzende Teams und flexible Einsatzpläne ohne unnötigen Druck.',
+      'Nach einer Familienpause wieder in den Beruf zurückkehren oder nach der Pensionierung mit einem kleinen Pensum aktiv bleiben: Beides passt sehr gut zu unseren beiden Häusern.',
+      'Wir nehmen uns Zeit für eine ruhige Einarbeitung und schauen gemeinsam, welche Tage und Aufgaben für Sie stimmen.',
     ],
     points: [
-      'Kleine, planbare Pensen ab 20 % oder stundenweise Einsätze nach Absprache',
-      'Begleiteter Wiedereinstieg mit persönlicher Einarbeitung und Auffrischung',
-      'Wertschätzung für Lebenserfahrung, Ruhe und menschliche Reife',
-      'Einsatz im Seniorenhof Iffwil oder im Seniorenhuus Moosseedorf möglich',
+      'Kleine Pensen ab 20 % oder vereinbarte Einsätze ohne Zeitdruck',
+      'Sorgfältige Einarbeitung und Auffrischung vor Ort',
+      'Ruhe und Lebenserfahrung werden von Bewohnenden und Team geschätzt',
+      'Einsatz in Iffwil oder Moosseedorf möglich',
     ],
   },
   praktikum: {
     title: 'Praktikumsangebot',
-    lead: 'Praxisnah hineinschnuppern, Menschen begegnen und wertvolle Erfahrungen für Ausbildung oder Studium sammeln.',
-    icon: Users,
+    lead: 'Vor einer Ausbildung oder einem Studium in die Praxis schauen und den Alltag in einem kleinen Haus kennenlernen.',
     body: [
-      'Ob als Vorpraktikum für eine Ausbildung im Gesundheits- und Sozialbereich, als Zwischenjahr oder zur beruflichen Orientierung: Ein Praktikum bei der Senecasa AG gibt Ihnen einen ehrlichen, vielfältigen Einblick in Pflege, Betreuung und Alltagsgestaltung.',
-      'Während Ihrer gesamten Praktikumszeit werden Sie persönlich begleitet und können schrittweise Verantwortung übernehmen.',
+      'Ein Praktikum im Seniorenhof oder im Seniorenhuus eignet sich als Vorpraktikum für eine Lehre im Gesundheitswesen, als Zwischenjahr oder zur beruflichen Orientierung.',
+      'Sie laufen von Anfang an im Team mit, haben eine feste Ansprechperson und übernehmen Schritt für Schritt eigene Aufgaben.',
     ],
     points: [
-      'Praktikumsdauer flexibel von 3 bis 12 Monaten',
-      'Persönliche Begleitung durch erfahrene Berufsbildnerinnen',
-      'Einblick in Pflege, Alltagsgestaltung und interdisziplinäre Zusammenarbeit',
-      'Gute Chancen auf eine anschliessende Lehrstelle im Betrieb',
+      'Dauer flexibel zwischen 3 und 12 Monaten',
+      'Feste Begleitung durch erfahrene Berufsbildnerinnen',
+      'Einblick in Pflege, Betreuung und Alltagsgestaltung',
+      'Gute Möglichkeit, danach eine Lehrstelle bei uns anzutreten',
     ],
   },
   lehrstellen: {
-    title: 'Lehrstellen mit Zukunft',
-    lead: 'Fundierte Ausbildung in einem familiären Umfeld – wir begleiten junge Menschen Schritt für Schritt in einen sinnvollen Beruf.',
-    icon: GraduationCap,
+    title: 'Lehrstellen',
+    lead: 'Eine solide Berufslehre in einem familiären Betrieb, in dem man den Beruf von Grund auf lernt.',
     body: [
-      'Die Ausbildung von Nachwuchskräften liegt uns besonders am Herzen. In unseren überschaubaren Häusern lernen Lernende den Beruf von Grund auf kennen, bauen echte Beziehungen zu den Bewohnenden auf und werden eng und wohlwollend begleitet.',
+      'Wir bilden gerne junge Menschen aus. Weil unsere Häuser überschaubar sind, kennen Lernende alle Bereiche, bauen echte Beziehungen zu den Bewohnerinnen und Bewohnern auf und werden eng begleitet.',
     ],
     points: [
       'Fachfrau / Fachmann Gesundheit EFZ (FaGe)',
       'Assistentin / Assistent Gesundheit und Soziales EBA (AGS)',
-      'Fachfrau / Fachmann Hauswirtschaft EFZ oder Hauswirtschaftspraktiker/in EBA',
-      'Schnuppertage jederzeit nach Vereinbarung möglich',
+      'Fachfrau / Fachmann Hauswirtschaft EFZ oder Praktiker/in EBA',
+      'Schnuppertage sind jederzeit nach Absprache möglich',
     ],
   },
   freiwilligenarbeit: {
     title: 'Freiwilligenarbeit',
-    lead: 'Zeit schenken, Freude teilen: Freiwillige bereichern unseren Alltag mit kleinen und grossen Begegnungen.',
-    icon: Heart,
+    lead: 'Einen Nachmittag Zeit schenken – für einen Spaziergang, eine Runde Jassen, Vorlesen oder Mithilfe an einem Fest.',
     body: [
-      'Ein gemeinsamer Spaziergang durch Iffwil oder an den Moossee, eine Runde Jassen, Vorlesen aus der Zeitung oder Mithilfe bei einem Sommerfest – freiwilliges Engagement schenkt Lebensqualität auf beiden Seiten.',
-      'Sie bestimmen selbst, wie viel Zeit Sie einbringen möchten. Wir begleiten Sie gut eingeführt und laden unsere Freiwilligen regelmässig zu einem gemeinsamen Dankeschön-Anlass ein.',
+      'Freiwillige sind eine grosse Bereicherung für unseren Alltag. Manchmal ist es ein Spaziergang an den Moossee, manchmal einfach ein ruhiger Schwatz beim Kaffee oder das Vorlesen aus der Zeitung.',
+      'Sie bestimmen selbst, wie oft und wofür Sie kommen möchten. Wir führen Sie gut ein und sind bei Fragen jederzeit für Sie da.',
     ],
     points: [
-      'Spaziergänge, Ausflüge oder gemeinsame Kaffeepausen',
-      'Spielenachmittage, Vorlesen, Musizieren oder kreatives Gestalten',
-      'Mithilfe bei Festen und Veranstaltungen im Dorf',
-      'Klare Ansprechperson, Spesenregelung und herzliche Wertschätzung',
+      'Spaziergänge, Ausflüge oder gemeinsame Kaffeerunden',
+      'Jassen, Vorlesen, Musizieren oder Basteln',
+      'Mithilfe bei Festen und Nachmittagen im Hofgarten',
+      'Feste Ansprechperson und Spesenregelung',
     ],
   },
 };
@@ -107,7 +93,7 @@ export default function PflegtSchaffaePage({ section = 'uebersicht' }) {
         <PageHeader
           eyebrow="PFLEGT SCHAFFÄ"
           title="Freie Stellen"
-          lead="Entdecken Sie unsere aktuellen offenen Stellen in Iffwil und Moosseedorf – oder senden Sie uns gerne Ihre Spontanbewerbung."
+          lead="Offene Stellen im Seniorenhof Iffwil und im Seniorenhuus Moosseedorf. Auch Spontanbewerbungen lesen wir gerne."
           breadcrumbs={[
             { label: 'PFLEGT SCHAFFÄ', path: '/pflegt-schaffae' },
             { label: 'Freie Stellen' },
@@ -115,52 +101,48 @@ export default function PflegtSchaffaePage({ section = 'uebersicht' }) {
         />
         <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT SCHAFFÄ" />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+          <div className="divide-y divide-[#DCDAD2]">
             {JOB_OPENINGS.map((job) => (
               <article
                 key={job.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E2E3DF] bg-white p-6 shadow-2xs"
+                className="grid grid-cols-1 gap-4 py-8 first:pt-0 md:grid-cols-12 md:items-start"
               >
-                <div>
-                  <div className="flex flex-wrap gap-2 text-xs font-bold">
-                    <span className="rounded-full bg-[#FEF4E7] px-3 py-1 text-[#A65604]">
-                      {job.pensum}
-                    </span>
-                    <span className="rounded-full bg-[#EAF4F4] px-3 py-1 text-[#1B7576]">
-                      {job.location}
-                    </span>
-                    <span className="rounded-full bg-[#F4F8E0] px-3 py-1 text-[#4B5B0E]">
-                      {job.type}
-                    </span>
-                  </div>
-                  <h2 className="mt-3 text-xl font-bold text-[#21211F]">{job.title}</h2>
-                  <p className="mt-2.5 text-base leading-relaxed text-[#525450]">
+                <div className="md:col-span-4">
+                  <p className="text-[15px] font-medium text-[#C9731A]">{job.pensum}</p>
+                  <p className="mt-1 text-[14px] text-[#575752]">
+                    {job.location} · {job.type}
+                  </p>
+                </div>
+                <div className="md:col-span-6">
+                  <h2 className="text-xl font-medium text-[#21211F]">{job.title}</h2>
+                  <p className="mt-2 text-[16px] leading-relaxed text-[#575752]">
                     {job.description}
                   </p>
                 </div>
-                <div className="mt-6">
-                  <Link to="/kontakt" className="btn-primary">
-                    <span>Unkompliziert bewerben</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <div className="md:col-span-2 md:text-right">
+                  <Link
+                    to="/kontakt"
+                    className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#21211F] underline decoration-[#B9B7AE] underline-offset-4 hover:text-[#C9731A]"
+                  >
+                    Bewerben
                   </Link>
                 </div>
               </article>
             ))}
           </div>
 
-          <div className="mt-10 rounded-2xl border border-[#E2E3DF] bg-[#F8F8F6] p-6 sm:p-8">
-            <h2 className="text-2xl font-bold text-[#1B7576]">
-              Nichts Passendes dabei? Spontanbewerbungen sind willkommen!
-            </h2>
-            <p className="mt-2 max-w-3xl text-base text-[#525450]">
-              Manchmal entsteht die richtige Stelle durch die richtige Begegnung. Melden Sie sich
-              gerne direkt bei uns für ein unverbindliches Gespräch.
+          <div className="mt-14 border-t border-[#DCDAD2] pt-10">
+            <h2 className="text-2xl font-light text-[#21211F]">Keine passende Stelle dabei?</h2>
+            <p className="mt-2 max-w-2xl text-[17px] text-[#575752]">
+              Melden Sie sich trotzdem gerne kurz bei uns. Manchmal ergibt sich im Gespräch genau
+              das richtige Pensum.
             </p>
-            <Link to="/kontakt" className="btn-petrol mt-5">
-              <span>Kontakt aufnehmen</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="mt-6">
+              <Link to="/kontakt" className="btn-amber">
+                Kontakt aufnehmen
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -169,7 +151,6 @@ export default function PflegtSchaffaePage({ section = 'uebersicht' }) {
 
   if (section !== 'uebersicht' && CAREER_PAGES[section]) {
     const page = CAREER_PAGES[section];
-    const Icon = page.icon;
     return (
       <div>
         <PageHeader
@@ -183,24 +164,22 @@ export default function PflegtSchaffaePage({ section = 'uebersicht' }) {
         />
         <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT SCHAFFÄ" />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#FEF4E7] text-[#A65604]">
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <div className="mt-5 space-y-4 text-lg leading-relaxed text-[#21211F]">
+              <div className="space-y-4 text-[18px] leading-relaxed text-[#21211F]">
                 {page.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <div className="mt-8 rounded-2xl border border-[#E2E3DF] bg-[#F8F8F6] p-6">
-                <h2 className="text-xl font-bold text-[#1B7576]">Das bieten wir Ihnen</h2>
-                <ul className="mt-4 space-y-3">
+
+              <div className="mt-10 border-t border-[#DCDAD2] pt-8">
+                <p className="editorial-label">Was Sie erwartet</p>
+                <ul className="mt-4 space-y-3 text-[17px] text-[#575752]">
                   {page.points.map((point) => (
-                    <li key={point} className="flex items-start gap-3 text-base text-[#21211F]">
-                      <CheckCircle2
-                        className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]"
+                    <li key={point} className="flex items-start gap-3">
+                      <span
+                        className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#738832]"
                         aria-hidden="true"
                       />
                       <span>{point}</span>
@@ -208,34 +187,28 @@ export default function PflegtSchaffaePage({ section = 'uebersicht' }) {
                   ))}
                 </ul>
               </div>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/kontakt" className="btn-primary">
-                  <span>Jetzt unverbindlich melden</span>
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+
+              <div className="mt-10 flex flex-wrap items-center gap-6">
+                <Link to="/kontakt" className="btn-amber">
+                  Unverbindlich melden
                 </Link>
-                <Link to="/pflegt-schaffae/freie-stellen" className="btn-outline">
-                  <span>Alle freien Stellen ansehen</span>
+                <Link to="/pflegt-schaffae/freie-stellen" className="text-arrow-link">
+                  <span>Alle freien Stellen</span>
+                  <ThinArrow className="h-3 w-10" />
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#E2E3DF] shadow-xs">
-                <img
-                  src="/images/team-senecasa.jpg"
-                  alt="Mitarbeitende der Senecasa AG freuen sich auf Verstärkung"
-                  className="h-80 w-full object-cover"
-                />
-                <div className="bg-[#F8F8F6] p-6">
-                  <p className="text-base font-bold text-[#1B7576]">
-                    Direkter Draht zu unserer Leitung
-                  </p>
-                  <p className="mt-2 text-base text-[#525450]">
-                    Fragen zu Stellen, Schnuppertagen oder Freiwilligenarbeit? Rufen Sie uns einfach
-                    an oder schreiben Sie uns über das Kontaktformular.
-                  </p>
-                </div>
-              </div>
+              <img
+                src="/images/team-senecasa.jpg"
+                alt="Mitarbeitende der Senecasa AG"
+                className="h-80 w-full object-cover"
+              />
+              <p className="mt-4 text-[15px] text-[#575752]">
+                Fragen zu einer Stelle, einem Schnuppertag oder zur Freiwilligenarbeit? Rufen Sie
+                uns einfach an oder schreiben Sie uns kurz.
+              </p>
             </div>
           </div>
         </div>
@@ -243,80 +216,86 @@ export default function PflegtSchaffaePage({ section = 'uebersicht' }) {
     );
   }
 
-  // Übersicht PFLEGT SCHAFFÄ
+  const overviewItems = [
+    {
+      title: 'Die Senecasa AG als Arbeitgeberin',
+      desc: 'Wie wir zusammenarbeiten und was unsere beiden Standorte ausmacht.',
+      path: '/pflegt-schaffae/arbeitgeberin',
+    },
+    {
+      title: 'Freie Stellen',
+      desc: 'Aktuell offene Stellen in Pflege, Betreuung, Hauswirtschaft und Gastronomie.',
+      path: '/pflegt-schaffae/freie-stellen',
+    },
+    {
+      title: 'Angebote für Pensionierte oder Wiedereinsteigerinnen',
+      desc: 'Kleine, flexible Pensen und ruhige Einarbeitung für erfahrene Hände.',
+      path: '/pflegt-schaffae/pensionierte-wiedereinsteigerinnen',
+    },
+    {
+      title: 'Praktikumsangebot',
+      desc: 'Praxiserfahrung vor einer Ausbildung oder einem Studium.',
+      path: '/pflegt-schaffae/praktikum',
+    },
+    {
+      title: 'Lehrstellen',
+      desc: 'Ausbildung in Pflege und Hauswirtschaft mit enger Begleitung.',
+      path: '/pflegt-schaffae/lehrstellen',
+    },
+    {
+      title: 'Freiwilligenarbeit',
+      desc: 'Zeit schenken bei Spaziergängen, Spielen oder Anlässen.',
+      path: '/pflegt-schaffae/freiwilligenarbeit',
+    },
+  ];
+
   return (
     <div>
       <PageHeader
         eyebrow="PFLEGT SCHAFFÄ"
-        title="Arbeiten und mitwirken bei der Senecasa AG"
-        lead="Ob als Fachperson, Lernende, Praktikant, Wiedereinsteigerin, pensionierte Verstärkung oder Freiwillige – bei uns zählt das Miteinander."
+        title="Arbeiten und mithelfen bei der Senecasa AG"
+        lead="Ob als Fachperson, in der Lehre, im Praktikum, nach der Pensionierung oder als freiwillige Helferin – wir freuen uns auf Sie."
         breadcrumbs={[{ label: 'PFLEGT SCHAFFÄ' }]}
       />
       <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT SCHAFFÄ" />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              title: 'Die Senecasa AG als Arbeitgeberin',
-              desc: 'Unsere Kultur, unsere Werte und weshalb sich unsere Teams in Iffwil und Moosseedorf wohlfühlen.',
-              path: '/pflegt-schaffae/arbeitgeberin',
-              icon: Award,
-            },
-            {
-              title: 'Freie Stellen',
-              desc: 'Aktuell offene Stellen in Pflege, Betreuung, Hauswirtschaft und Gastronomie.',
-              path: '/pflegt-schaffae/freie-stellen',
-              icon: Briefcase,
-            },
-            {
-              title: 'Pensionierte & Wiedereinsteigerinnen',
-              desc: 'Flexible Pensen, persönliche Einarbeitung und grosse Wertschätzung für Ihre Erfahrung.',
-              path: '/pflegt-schaffae/pensionierte-wiedereinsteigerinnen',
-              icon: Sparkles,
-            },
-            {
-              title: 'Praktikumsangebot',
-              desc: 'Praxisnahe Einblicke in einen lebendigen, menschlichen Berufsalltag.',
-              path: '/pflegt-schaffae/praktikum',
-              icon: Users,
-            },
-            {
-              title: 'Lehrstellen',
-              desc: 'Fundierte Berufslehren (FaGe, AGS, Hauswirtschaft) mit persönlicher Begleitung.',
-              path: '/pflegt-schaffae/lehrstellen',
-              icon: GraduationCap,
-            },
-            {
-              title: 'Freiwilligenarbeit',
-              desc: 'Zeit schenken bei Spaziergängen, Spielen oder Anlässen in beiden Häusern.',
-              path: '/pflegt-schaffae/freiwilligenarbeit',
-              icon: Heart,
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className="group flex flex-col justify-between rounded-2xl border border-[#E2E3DF] border-t-4 border-t-[#F89728] bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-md"
-              >
-                <div>
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#FEF4E7] text-[#A65604]">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-xl font-bold text-[#1B7576] group-hover:text-[#21211F]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2.5 text-base text-[#525450]">{item.desc}</p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-base font-bold text-[#1B7576]">
-                  <span>Mehr erfahren</span>
-                  <ArrowRight className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
-                </span>
-              </Link>
-            );
-          })}
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <div className="mb-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <img
+              src="/images/team-senecasa.jpg"
+              alt="Vier Mitarbeitende der Senecasa AG"
+              className="h-72 w-full object-cover sm:h-84"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <p className="text-2xl font-light leading-snug text-[#21211F]">
+              «In einem kleinen Haus kennt man sich – und hilft einander, wenn es streng wird.»
+            </p>
+            <span className="editorial-rule editorial-rule--olive mt-6" aria-hidden="true" />
+            <p className="mt-5 text-[17px] text-[#575752]">
+              Informieren Sie sich unten über unsere Stellen, Lehrstellen, Praktika und
+              Möglichkeiten zur Freiwilligenarbeit.
+            </p>
+          </div>
+        </div>
+
+        <div className="divide-y divide-[#DCDAD2] border-t border-[#DCDAD2]">
+          {overviewItems.map((item) => (
+            <div
+              key={item.path}
+              className="grid grid-cols-1 gap-3 py-7 md:grid-cols-12 md:items-center"
+            >
+              <h2 className="text-xl font-medium text-[#21211F] md:col-span-5">{item.title}</h2>
+              <p className="text-[16px] text-[#575752] md:col-span-5">{item.desc}</p>
+              <div className="md:col-span-2 md:text-right">
+                <Link to={item.path} className="text-arrow-link text-[15px]">
+                  <span>Ansehen</span>
+                  <ThinArrow className="h-3 w-8" />
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

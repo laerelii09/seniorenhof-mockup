@@ -1,164 +1,116 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO, LOCATIONS } from '../data/locations';
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t-4 border-[#F89728] bg-[#1B7576] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Standort 1: Seniorenhof Iffwil */}
+    <footer className="mt-auto border-t border-[#DCDAD2] bg-[#F1F0EB] text-[#21211F]">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+          {/* Spalte 1: Seniorenhof Iffwil */}
           <div>
-            <h2 className="text-xl font-bold text-white">{LOCATIONS.iffwil.name}</h2>
-            <p className="mt-1 text-sm font-medium text-[#BED73B]">
-              {LOCATIONS.iffwil.logoClaim}
-            </p>
-            <address className="mt-4 space-y-2 not-italic text-base text-white/95">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#F89728]" aria-hidden="true" />
-                <span>
-                  {LOCATIONS.iffwil.address.street}
-                  <br />
-                  {LOCATIONS.iffwil.address.zipCity}
-                </span>
-              </p>
-              <p>
+            <p className="editorial-label">Standort Dorf</p>
+            <h2 className="mt-2 text-xl font-medium text-[#21211F]">{LOCATIONS.iffwil.name}</h2>
+            <address className="mt-4 not-italic text-[16px] leading-relaxed text-[#575752]">
+              <p>{LOCATIONS.iffwil.address.street}</p>
+              <p>{LOCATIONS.iffwil.address.zipCity}</p>
+              <p className="mt-2">
                 <a
                   href={LOCATIONS.iffwil.address.phoneHref}
-                  className="inline-flex min-h-[44px] items-center gap-2.5 text-white hover:text-[#BED73B] hover:underline"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#21211F] transition-colors hover:text-[#C9731A]"
                 >
-                  <Phone className="h-5 w-5 shrink-0 text-[#F89728]" aria-hidden="true" />
-                  <span>Tel. {LOCATIONS.iffwil.address.phone}</span>
+                  Tel. {LOCATIONS.iffwil.address.phone}
                 </a>
               </p>
             </address>
             <Link
               to={`/standorte/${LOCATIONS.iffwil.slug}`}
-              className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#BED73B] hover:underline"
+              className="inline-flex min-h-[44px] items-center text-[15px] text-[#738832] hover:underline"
             >
-              <span>Zum Standort Iffwil</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Standort Iffwil ansehen
             </Link>
           </div>
 
-          {/* Standort 2: Seniorenhuus Moosseedorf */}
+          {/* Spalte 2: Seniorenhuus Moosseedorf */}
           <div>
-            <h2 className="text-xl font-bold text-white">{LOCATIONS.moosseedorf.name}</h2>
-            <p className="mt-1 text-sm font-medium text-[#BED73B]">
-              {LOCATIONS.moosseedorf.logoClaim}
-            </p>
-            <address className="mt-4 space-y-2 not-italic text-base text-white/95">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#F89728]" aria-hidden="true" />
-                <span>
-                  {LOCATIONS.moosseedorf.address.street}
-                  <br />
-                  {LOCATIONS.moosseedorf.address.zipCity}
-                </span>
-              </p>
-              <p>
+            <p className="editorial-label">Standort See</p>
+            <h2 className="mt-2 text-xl font-medium text-[#21211F]">
+              {LOCATIONS.moosseedorf.name}
+            </h2>
+            <address className="mt-4 not-italic text-[16px] leading-relaxed text-[#575752]">
+              <p>{LOCATIONS.moosseedorf.address.street}</p>
+              <p>{LOCATIONS.moosseedorf.address.zipCity}</p>
+              <p className="mt-2">
                 <a
                   href={LOCATIONS.moosseedorf.address.phoneHref}
-                  className="inline-flex min-h-[44px] items-center gap-2.5 text-white hover:text-[#BED73B] hover:underline"
+                  className="inline-flex min-h-[44px] items-center font-medium text-[#21211F] transition-colors hover:text-[#C9731A]"
                 >
-                  <Phone className="h-5 w-5 shrink-0 text-[#F89728]" aria-hidden="true" />
-                  <span>Tel. {LOCATIONS.moosseedorf.address.phone}</span>
+                  Tel. {LOCATIONS.moosseedorf.address.phone}
                 </a>
               </p>
             </address>
             <Link
               to={`/standorte/${LOCATIONS.moosseedorf.slug}`}
-              className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#BED73B] hover:underline"
+              className="inline-flex min-h-[44px] items-center text-[15px] text-[#738832] hover:underline"
             >
-              <span>Zum Standort Moosseedorf</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Standort Moosseedorf ansehen
             </Link>
           </div>
 
-          {/* Direktzugriff */}
+          {/* Spalte 3: Trägerschaft & Links */}
           <div>
-            <h2 className="text-xl font-bold text-white">Direkt zu</h2>
-            <ul className="mt-4 space-y-1 text-base">
+            <p className="editorial-label">Trägerschaft</p>
+            <h2 className="mt-2 text-xl font-medium text-[#21211F]">
+              Angebote der {COMPANY_INFO.name}
+            </h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-[#575752]">
+              {COMPANY_INFO.claim}.
+              <br />
+              Administration: Montag bis Freitag, 08:00 – 17:00 Uhr.
+            </p>
+            <ul className="mt-4 space-y-1 text-[15px]">
               <li>
-                <Link
-                  to="/pflegt-laebe/pflege-betreuung"
-                  className="inline-flex min-h-[44px] items-center text-white/95 hover:text-[#BED73B] hover:underline"
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="inline-flex min-h-[40px] items-center text-[#21211F] hover:text-[#C9731A]"
                 >
-                  Pflege &amp; Betreuung
-                </Link>
+                  {COMPANY_INFO.email}
+                </a>
               </li>
               <li>
                 <Link
-                  to="/pflegt-laebe/tagesgastangebot"
-                  className="inline-flex min-h-[44px] items-center text-white/95 hover:text-[#BED73B] hover:underline"
+                  to="/kontakt"
+                  className="inline-flex min-h-[40px] items-center text-[#21211F] hover:text-[#C9731A]"
                 >
-                  Tagesgast &amp; Ferienaufenthalt
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/pflegt-laebe/kaffee-gastronomie"
-                  className="inline-flex min-h-[44px] items-center text-white/95 hover:text-[#BED73B] hover:underline"
-                >
-                  Kaffee &amp; Gastronomie
+                  Kontakt &amp; Unterlagen
                 </Link>
               </li>
               <li>
                 <Link
                   to="/pflegt-schaffae/freie-stellen"
-                  className="inline-flex min-h-[44px] items-center text-white/95 hover:text-[#BED73B] hover:underline"
+                  className="inline-flex min-h-[40px] items-center text-[#21211F] hover:text-[#C9731A]"
                 >
-                  PFLEGT SCHAFFÄ – Freie Stellen
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/kontakt"
-                  className="inline-flex min-h-[44px] items-center text-white/95 hover:text-[#BED73B] hover:underline"
-                >
-                  Kontakt &amp; Dokumentation
+                  Offene Stellen
                 </Link>
               </li>
             </ul>
           </div>
-
-          {/* Trägerschaft & Kontakt */}
-          <div>
-            <h2 className="text-xl font-bold text-white">Angebote der {COMPANY_INFO.name}</h2>
-            <p className="mt-4 text-base leading-relaxed text-white/90">
-              {COMPANY_INFO.claim}. Zwei familiäre Standorte unter einem gemeinsamen Dach –
-              herzlich, bodenständig und verlässlich.
-            </p>
-            <div className="mt-4 space-y-2">
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                className="inline-flex min-h-[44px] items-center gap-2 text-base font-medium text-white hover:text-[#BED73B] hover:underline"
-              >
-                <Mail className="h-5 w-5 text-[#F89728]" aria-hidden="true" />
-                <span>{COMPANY_INFO.email}</span>
-              </a>
-              <p className="text-sm text-white/80">{COMPANY_INFO.domain}</p>
-            </div>
-          </div>
         </div>
-      </div>
 
-      {/* Untere Fusszeile mit Rechtlichem */}
-      <div className="border-t border-white/20 bg-[#145B5C]">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-5 text-sm text-white/90 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        {/* Ruhige Abschlusslinie */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#DCDAD2] pt-6 text-[14px] text-[#575752] sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.name} – Angebote der Senecasa AG
+            © {new Date().getFullYear()} {COMPANY_INFO.name} · {COMPANY_INFO.domain}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
               to="/impressum"
-              className="inline-flex min-h-[44px] items-center font-medium text-white hover:text-[#BED73B] hover:underline"
+              className="inline-flex min-h-[44px] items-center text-[#21211F] hover:text-[#C9731A]"
             >
               Impressum
             </Link>
             <Link
               to="/datenschutz"
-              className="inline-flex min-h-[44px] items-center font-medium text-white hover:text-[#BED73B] hover:underline"
+              className="inline-flex min-h-[44px] items-center text-[#21211F] hover:text-[#C9731A]"
             >
               Datenschutz
             </Link>

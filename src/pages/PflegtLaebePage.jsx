@@ -1,19 +1,9 @@
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  CalendarHeart,
-  CheckCircle2,
-  Coffee,
-  HeartHandshake,
-  Home,
-  PawPrint,
-  Sparkles,
-  Stethoscope,
-  Sun,
-} from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import SectionTabs from '../components/SectionTabs';
+import ThinArrow from '../components/ThinArrow';
 import { HEALTH_WELLNESS_OFFERS } from '../data/content';
+import { LOCATIONS } from '../data/locations';
 
 const TABS = [
   { label: 'Übersicht', path: '/pflegt-laebe' },
@@ -30,134 +20,126 @@ const TABS = [
 const OFFER_SECTIONS = {
   'pflege-betreuung': {
     title: 'Pflege & Betreuung',
-    lead: 'Würdevolle, individuelle Pflege rund um die Uhr – in einer Atmosphäre, die sich nach Zuhause anfühlt.',
+    lead: 'Ruhige, verlässliche Pflege rund um die Uhr – abgestimmt auf das, was jede Bewohnerin und jeder Bewohner braucht.',
     image: '/images/ausblick-fenster.jpg',
-    imageAlt: 'Sonniges Fenster mit Ausblick auf den Hofgarten',
-    icon: HeartHandshake,
+    imageAlt: 'Blick durch das Holzfenster auf den grünen Garten',
     paragraphs: [
-      'Im Seniorenhof Iffwil und im Seniorenhuus Moosseedorf begleiten wir Menschen mit unterschiedlichem Pflege- und Betreuungsbedarf – von leichter Unterstützung im Alltag bis hin zur umfassenden Pflege und einfühlsamen Begleitung am Lebensende.',
-      'Unser Pflegeteam arbeitet nach dem Prinzip der Bezugspflege. So entstehen Vertrauen, Kontinuität und echte Beziehungen – auch im engen, offenen Austausch mit den Angehörigen.',
+      'Im Seniorenhof Iffwil und im Seniorenhuus Moosseedorf begleiten wir Menschen mit unterschiedlichem Pflegebedarf – von kleiner Hilfe im Alltag bis zur umfassenden Pflege und einer ruhigen Begleitung in der letzten Lebensphase.',
+      'Unsere Pflegenden betreuen ihre festen Gruppen. So entstehen Vertrauen und Kontinuität – und auch Angehörige wissen immer, an wen sie sich wenden können.',
     ],
     bullets: [
-      '24-Stunden-Pflege und Präsenz durch qualifizierte Fachpersonen',
-      'Helle Einzelzimmer / Pflegestudios mit eigenem Bad und Notrufsystem',
-      'Persönliche Einrichtung mit eigenen Möbeln und liebgewonnenen Erinnerungsstücken',
-      'Respektvolle Begleitung auch bei Demenz und in der Palliative Care',
+      'Pflege und Präsenz rund um die Uhr durch ausgebildete Fachpersonen',
+      'Helle Einzelzimmer mit eigenem Bad und Notruf',
+      'Eigene Möbel und persönliche Gegenstände sind sehr willkommen',
+      'Einfühlsame Begleitung auch bei Demenz und in der Palliative Care',
     ],
   },
   'betreutes-wohnen': {
     title: 'Betreutes Wohnen',
-    lead: 'Eigenständig in den eigenen vier Wänden leben – mit der beruhigenden Gewissheit, dass Hilfe jederzeit nah ist.',
+    lead: 'Eigenständig in der eigenen Wohnung leben – und wissen, dass im Haus jemand da ist, wenn man Hilfe braucht.',
     image: '/images/stoeckli-garten.jpg',
-    imageAlt: 'Historisches Stöckli mit blühendem Obstbaum im Garten',
-    icon: Home,
+    imageAlt: 'Das Stöckli mit blühendem Obstbaum im Garten',
     paragraphs: [
-      'Unsere Seniorenwohnungen im Seniorenhof Iffwil (im Hof und im charmanten Stöckli) sowie im Seniorenhuus Moosseedorf richten sich an Menschen, die selbstständig wohnen möchten, aber die Nähe zur Gemeinschaft und Sicherheit schätzen.',
-      'Sie bestimmen selbst, welche Dienstleistungen Sie nutzen: vom Notrufsystem über Mittagessen im Hofcafé bis hin zur Wohnungsreinigung oder gezielter Pflegeunterstützung.',
+      'Unsere Wohnungen im Hof, im Stöckli in Iffwil und im Seniorenhuus Moosseedorf eignen sich für Menschen, die noch selbstständig sind, sich aber mehr Sicherheit und gelegentliche Gesellschaft wünschen.',
+      'Sie entscheiden selbst, welche Leistungen Sie beziehen möchten: vom Notruf über das Mittagessen im Hofcafé bis zur Wohnungsreinigung oder Pflegeunterstützung.',
     ],
     bullets: [
       'Ruhige, altersgerechte 1.5- bis 2-Zimmer-Wohnungen',
-      '24-Stunden-Notrufanbindung an unser Pflegeteam im Haus',
-      'Wählbare Servicepakete für Mahlzeiten, Wäsche und Reinigung',
-      'Teilnahme an allen Anlässen, Ausflügen und Gemeinschaftsangeboten',
+      '24-Stunden-Notruf direkt zum Pflegeteam im Haus',
+      'Frei wählbare Leistungen für Mahlzeiten, Wäsche und Reinigung',
+      'Offene Teilnahme an Anlässen, Ausflügen und im Hofcafé',
     ],
   },
   tagesgastangebot: {
     title: 'Tagesgastangebot',
-    lead: 'Gemeinschaft erleben, den Tag sinnvoll gestalten und pflegende Angehörige verlässlich entlasten.',
+    lead: 'Einzelne Tage in guter Gesellschaft verbringen – und pflegende Angehörige gezielt entlasten.',
     image: '/images/bewohner-gemeinschaft.jpg',
-    imageAlt: 'Fröhliche Gemeinschaft am Tisch beim gemeinsamen Nachmittag',
-    icon: Sun,
+    imageAlt: 'Bewohnerinnen und Betreuerin beim gemeinsamen Nachmittag am Tisch',
     paragraphs: [
-      'Als Tagesgast verbringen Sie einzelne oder mehrere Wochentage in unserer Hausgemeinschaft – ganz ohne Umzug. Sie geniessen frisch gekochte Mahlzeiten, anregende Gesellschaft, liebevolle Begleitung und bei Bedarf eine ruhige Rückzugsmöglichkeit.',
-      'Für Angehörige schafft unser Tagesgastangebot wertvolle Verschnaufpausen im Alltag – mit dem guten Gefühl, ihre Liebsten in besten Händen zu wissen.',
+      'Als Tagesgast kommen Sie an einem oder mehreren Wochentagen zu uns, ohne umzuziehen. Sie essen mit uns zu Mittag, trinken am Nachmittag einen Kaffee, machen bei Lust und Laune bei den Aktivitäten mit und können sich zwischendurch ausruhen.',
+      'Für Angehörige bedeutet das ein paar verlässliche Stunden für sich – mit der Ruhe, dass ihre Liebsten gut aufgehoben sind.',
     ],
     bullets: [
-      'Flexibel buchbar für einzelne halbe oder ganze Tage',
-      'Inklusive Mittagessen, Zvieri, Getränken und Alltagsaktivitäten',
-      'Ruhemöglichkeit und professionelle pflegerische Begleitung nach Bedarf',
-      'Auf Wunsch auch Kombination mit Übernachtung (2-Tages-Aufenthalt)',
+      'Einzelne halbe oder ganze Wochentage buchbar',
+      'Mittagessen, Zvieri, Getränke und Begleitung im Alltag inbegriffen',
+      'Ruhemöglichkeit und pflegerische Unterstützung bei Bedarf',
+      'Auf Wunsch auch als 2-Tages-Aufenthalt mit Übernachtung',
     ],
   },
   'ferien-schnupperaufenthalt': {
     title: 'Ferien- oder Schnupperaufenthalt',
-    lead: 'Erholung nach einem Spitalaufenthalt, Entlastung während der Ferienzeit oder ein unverbindliches Kennenlernen.',
+    lead: 'Für ein paar Tage oder Wochen zu uns kommen – zur Erholung, als Entlastung oder zum unverbindlichen Kennenlernen.',
     image: '/images/seniorenhuus-garten.jpg',
-    imageAlt: 'Freundlicher Eingangsbereich und Garten des Seniorenhuus',
-    icon: CalendarHeart,
+    imageAlt: 'Eingangsbereich und Garten des Seniorenhuus in Moosseedorf',
     paragraphs: [
-      'Manchmal braucht es für einige Tage oder Wochen ein wenig mehr Unterstützung – etwa zur Genesung, wenn Angehörige verreisen oder einfach, um das Leben im Seniorenhof oder Seniorenhuus unverbindlich auszuprobieren.',
-      'Unsere möblierten Ferienzimmer bieten Ihnen vollen Komfort, persönliche Pflege und herzlichen Anschluss an die Hausgemeinschaft.',
+      'Nach einem Spitalaufenthalt, während der Ferien von Angehörigen oder einfach, um das Leben bei uns in Ruhe auszuprobieren: In unseren möblierten Ferienzimmern sind Sie für kürzere oder längere Zeit zu Gast.',
+      'Alle Mahlzeiten, Pflegeleistungen und Alltagsangebote sind dabei. Viele unserer heutigen Bewohnerinnen und Bewohner haben das Haus zuerst über einen Schnupperaufenthalt kennengelernt.',
     ],
     bullets: [
-      'Aufenthalte ab wenigen Tagen bis zu mehreren Wochen möglich',
-      'Vollständig und gemütlich eingerichtetes Zimmer mit eigenem Bad',
-      'Alle Mahlzeiten, Pflegeleistungen und Alltagsangebote inklusive',
-      'Ideal als entspannter Schritt vor einem späteren definitiven Einzug',
+      'Von wenigen Tagen bis zu mehreren Wochen möglich',
+      'Vollständig eingerichtetes Einzelzimmer mit eigenem Bad',
+      'Sämtliche Mahlzeiten, Pflege und Aktivitäten inbegriffen',
+      'Unverbindlicher erster Schritt vor einem möglichen späteren Einzug',
     ],
   },
   alltagsgestaltung: {
     title: 'Alltagsgestaltung',
-    lead: 'Lebendige Tage voller kleiner Freuden: gemeinsam kochen, basteln, singen, ausfliegen oder einfach die Sonne geniessen.',
+    lead: 'Gemeinsam kochen, jassen, spazieren gehen oder einfach draussen sitzen – jeder Tag darf leicht bleiben.',
     image: '/images/alltag-ausflug.jpg',
-    imageAlt: 'Bewohnerinnen und Bewohner bei einem fröhlichen Ausflug im Grünen mit Hund',
-    icon: Sparkles,
+    imageAlt: 'Bewohnerinnen und Bewohner bei einem sonnigen Ausflug draussen mit Hund',
     paragraphs: [
-      'Alltagsgestaltung bedeutet bei uns kein straffes Unterhaltungsprogramm, sondern echte Teilhabe am Leben. Wir richten uns nach den Jahreszeiten, den Interessen der Bewohnenden und dem, was gerade Freude macht.',
-      'Ob ein Ausflug an den Moossee, gemeinsames Backen, Jassen, Gedächtnistraining, Gartenarbeit oder ein spontaner Schwatz auf der Gartenbank – Mitmachen ist immer freiwillig und herzlich willkommen.',
+      'Bei uns gibt es keinen gedrängten Animationsplan. Wir orientieren uns an den Jahreszeiten und an dem, was den Bewohnerinnen und Bewohnern Freude macht.',
+      'Mal geht es auf einen Ausflug an den Moossee, mal wird zusammen gebacken, gesungen, gejasst oder im Garten gearbeitet. Niemand muss mitmachen – wer lieber liest oder die Ruhe geniesst, tut genau das.',
     ],
     bullets: [
-      'Begleitete Spaziergänge und Ausflüge in die nähere Umgebung',
-      'Jahreszeitliche Feste, Musiknachmittage und kreatives Gestalten',
-      'Einbezug in vertraute Alltagstätigkeiten wie Kochen, Backen oder Gartenpflege',
-      'Raum für persönliche Hobbys, Lesen und ruhige Momente',
+      'Begleitete Spaziergänge und kleine Ausflüge in die Umgebung',
+      'Jahreszeitliche Feste, Stubenmusik und gemeinsames Singen',
+      'Wer möchte, hilft beim Kochen, Backen oder in der Gartenpflege mit',
+      'Viel Raum für eigene Hobbys und ruhige Stunden',
     ],
   },
   tierisches: {
     title: 'Tierisches',
-    lead: 'Tiere berühren Herzen, schenken Nähe und bringen spontane Lebensfreude in unseren Alltag.',
+    lead: 'Tiere bringen Ruhe, Nähe und spontane Freude in unsere Stuben.',
     image: '/images/tierisches-kaninchen.jpg',
-    imageAlt: 'Bewohner am Kaffeetisch mit kleinem schwarzem Zwergkaninchen',
-    icon: PawPrint,
+    imageAlt: 'Bewohner am Holztisch mit kleinem schwarzem Zwergkaninchen neben der Kaffeetasse',
     paragraphs: [
-      'Wer einmal gesehen hat, wie ein freundlicher Hund oder ein zutrauliches Zwergkaninchen ein Lächeln ins Gesicht zaubert, weiss um die besondere Kraft tierischer Begegnungen.',
-      'In unseren Häusern sind gut erzogene Besuchshunde von Angehörigen sowie regelmässige Tierbesuche herzlich willkommen. In Iffwil gehören auch das ländliche Umfeld und die Natur direkt vor der Haustür zum täglichen Erleben.',
+      'Viele unserer Bewohnerinnen und Bewohner sind mit Tieren aufgewachsen. Wenn ein freundlicher Hund durch die Stube läuft oder ein kleines Kaninchen auf dem Tisch gestreichelt wird, löst das oft sofort ein Lächeln aus.',
+      'Gut erzogene Besuchshunde von Angehörigen und Mitarbeitenden sind bei uns willkommen. Auch regelmässige Tierbesuche gehören fest zu unserem Alltag.',
     ],
     bullets: [
-      'Regelmässige, liebevoll begleitete Tierbesuche in der Gemeinschaft',
-      'Besuchshunde von Angehörigen und Mitarbeitenden sind herzlich willkommen',
-      'Spürbar beruhigende, aktivierende und verbindende Wirkung im Alltag',
-      'Mitbringen eigener Haustiere nach persönlicher Absprache prüfbar',
+      'Regelmässige, ruhig begleitete Tierbesuche im Haus',
+      'Besuchshunde von Angehörigen sind jederzeit willkommen',
+      'Ländliche Umgebung in Iffwil und Natur am Moossee direkt vor der Tür',
+      'Mitbringen eines eigenen Haustiers prüfen wir gerne im persönlichen Gespräch',
     ],
   },
   'kaffee-gastronomie': {
     title: 'Kaffee und Gastronomie',
-    lead: 'Frisch gekocht, regional verwurzelt und offen für alle: unser Hofcafé in Iffwil und die Gartenstube in Moosseedorf.',
+    lead: 'Jeden Tag frisch gekocht – im öffentlichen Hofcafé in Iffwil und in der Gartenstube in Moosseedorf.',
     image: '/images/hofcafe-innen.jpg',
-    imageAlt: 'Helles Hofcafé mit frischen Tulpen und gedeckten Tischen',
-    icon: Coffee,
+    imageAlt: 'Helles Hofcafé mit Tulpenstrauss und gedeckten Tischen',
     paragraphs: [
-      'Essen und Trinken halten Leib und Seele zusammen. In unserer eigenen Hofküche wird täglich frisch, abwechslungsreich und mit saisonalen Zutaten aus der Region gekocht – liebevoll abgestimmt auf die Wünsche und Bedürfnisse unserer Bewohnerinnen und Bewohner.',
-      'Unser öffentliches Hofcafé in Iffwil und die gemütliche Gartenstube in Moosseedorf laden Angehörige, Nachbarn und Spaziergänger herzlich zum Verweilen ein – auf einen feinen Kaffee, ein Stück hausgemachten Kuchen oder ein gemütliches Mittagessen.',
+      'In unserer eigenen Hofküche wird täglich frisch, saisonal und ohne Umwege gekocht. Wir achten auf gewohnte Schweizer Hausmannskost ebenso wie auf persönliche Vorlieben und nötige Diäten.',
+      'Das Hofcafé in Iffwil und die Gartenstube in Moosseedorf stehen nicht nur Bewohnenden offen: Angehörige, Nachbarn und Spaziergänger sind auf einen Kaffee, ein Stück Kuchen oder ein Mittagessen herzlich willkommen.',
     ],
     bullets: [
-      'Täglich frisch zubereitete, saisonale Schweizer Küche aus der eigenen Hofküche',
-      'Berücksichtigung individueller Diäten, Vorlieben und Unverträglichkeiten',
-      'Offenes Hofcafé mit sonnigem Hofgarten für Bewohner, Angehörige und Dorfgäste',
-      'Festliche Menüs an Feiertagen und auf Wunsch für Familienanlässe',
+      'Täglich frisch zubereitete, saisonale Mahlzeiten aus der eigenen Küche',
+      'Rücksicht auf Diäten, Unverträglichkeiten und persönliche Wünsche',
+      'Öffentliches Hofcafé mit Hofgarten für Gäste aus dem Dorf und Besuch',
+      'Feine Menüs für Feiertage und auf Wunsch für kleine Familienfeste',
     ],
   },
 };
 
 export default function PflegtLaebePage({ section = 'uebersicht' }) {
-  // Spezialseite: Gesundheit & Wohlfühlergänzungen
   if (section === 'gesundheit-wohlfuehlergaenzungen') {
     return (
       <div>
         <PageHeader
           eyebrow="PFLEGT LÄBE"
           title="Gesundheit & Wohlfühlergänzungen"
-          lead="Ganzheitlich begleitet: Von der ärztlichen Versorgung über sanfte Naturheilpraktik bis zu Physiotherapie, Fusspflege und Coiffeur direkt im Haus."
+          lead="Ärztliche Betreuung, sanfte naturheilpraktische Pflege, Physiotherapie, Fusspflege und Coiffeur – direkt bei uns im Haus."
           breadcrumbs={[
             { label: 'PFLEGT LÄBE', path: '/pflegt-laebe' },
             { label: 'Gesundheit & Wohlfühlergänzungen' },
@@ -165,49 +147,41 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
         />
         <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT LÄBE" />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {HEALTH_WELLNESS_OFFERS.map((offer, index) => (
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+          <div className="divide-y divide-[#DCDAD2]">
+            {HEALTH_WELLNESS_OFFERS.map((offer) => (
               <article
                 key={offer.title}
-                className={`rounded-2xl border border-[#E2E3DF] border-t-4 bg-white p-6 shadow-2xs ${
-                  index % 2 === 0 ? 'border-t-[#F89728]' : 'border-t-[#BED73B]'
-                }`}
+                className="grid grid-cols-1 gap-4 py-8 first:pt-0 md:grid-cols-12"
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#EAF4F4] text-[#1B7576]">
-                  <Stethoscope className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h2 className="mt-4 text-xl font-bold text-[#1B7576]">{offer.title}</h2>
-                <p className="mt-3 text-base leading-relaxed text-[#525450]">
+                <h2 className="text-xl font-medium text-[#21211F] md:col-span-4">
+                  {offer.title}
+                </h2>
+                <p className="text-[17px] leading-relaxed text-[#575752] md:col-span-8">
                   {offer.description}
                 </p>
               </article>
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border border-[#E2E3DF] bg-[#F8F8F6] p-6 sm:p-8">
-            <h2 className="text-2xl font-bold text-[#1B7576]">
-              Organisation ohne Aufwand für Sie
-            </h2>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#525450]">
-              Unser Team koordiniert auf Wunsch sämtliche Termine mit Hausärztinnen,
-              Therapeutinnen, Podologie und Coiffeuse direkt vor Ort – damit Sie sich entspannt
-              zurücklehnen können.
+          <div className="mt-14 border-t border-[#DCDAD2] pt-10">
+            <p className="max-w-2xl text-[17px] text-[#575752]">
+              Alle Termine mit Ärztinnen, Physiotherapie, Podologie oder Coiffeur organisieren wir
+              auf Wunsch direkt für Sie.
             </p>
-            <Link to="/kontakt" className="btn-primary mt-5">
-              <span>Persönlich beraten lassen</span>
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
+            <div className="mt-6">
+              <Link to="/kontakt" className="btn-amber">
+                Fragen besprechen
+              </Link>
+            </div>
           </div>
         </div>
       </div>
     );
   }
 
-  // Einzelne Angebots-Unterseite
   if (section !== 'uebersicht' && OFFER_SECTIONS[section]) {
     const content = OFFER_SECTIONS[section];
-    const Icon = content.icon;
     return (
       <div>
         <PageHeader
@@ -221,25 +195,22 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
         />
         <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT LÄBE" />
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#FEF4E7] text-[#A65604]">
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <div className="mt-5 space-y-4 text-lg leading-relaxed text-[#21211F]">
+              <div className="space-y-4 text-[18px] leading-relaxed text-[#21211F]">
                 {content.paragraphs.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
               </div>
 
-              <div className="mt-8 rounded-2xl border border-[#E2E3DF] bg-[#F8F8F6] p-6">
-                <h2 className="text-xl font-bold text-[#1B7576]">Das erwartet Sie bei uns</h2>
-                <ul className="mt-4 space-y-3">
+              <div className="mt-10 border-t border-[#DCDAD2] pt-8">
+                <p className="editorial-label">Auf einen Blick</p>
+                <ul className="mt-4 space-y-3 text-[17px] text-[#575752]">
                   {content.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3 text-base text-[#21211F]">
-                      <CheckCircle2
-                        className="mt-1 h-5 w-5 shrink-0 text-[#4B5B0E]"
+                    <li key={bullet} className="flex items-start gap-3">
+                      <span
+                        className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9731A]"
                         aria-hidden="true"
                       />
                       <span>{bullet}</span>
@@ -248,37 +219,37 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
                 </ul>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/kontakt" className="btn-primary">
-                  <span>Unverbindlich anfragen</span>
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              <div className="mt-10 flex flex-wrap items-center gap-6">
+                <Link to="/kontakt" className="btn-amber">
+                  Unverbindlich anfragen
                 </Link>
-                <Link to="/aktuelles/freie-angebote" className="btn-outline">
-                  <span>Aktuell freie Plätze ansehen</span>
+                <Link to="/aktuelles/freie-angebote" className="text-arrow-link">
+                  <span>Freie Plätze ansehen</span>
+                  <ThinArrow className="h-3 w-10" />
                 </Link>
               </div>
             </div>
 
-            <div className="space-y-6 lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#E2E3DF] shadow-xs">
-                <img
-                  src={content.image}
-                  alt={content.imageAlt}
-                  className="h-80 w-full object-cover sm:h-96"
-                />
-              </div>
-              <div className="rounded-xl border border-[#BED73B] bg-[#F4F8E0]/60 p-6">
-                <h3 className="text-lg font-bold text-[#21211F]">
-                  Haben Sie Fragen zu diesem Angebot?
-                </h3>
-                <p className="mt-2 text-base text-[#525450]">
-                  Wir nehmen uns gerne Zeit für ein persönliches Gespräch – telefonisch oder bei
-                  einem Besuch in Iffwil oder Moosseedorf.
+            <div className="lg:col-span-5">
+              <img
+                src={content.image}
+                alt={content.imageAlt}
+                className="h-80 w-full object-cover sm:h-96"
+              />
+              <div className="mt-6 border-t border-[#DCDAD2] pt-5 text-[15px] text-[#575752]">
+                <p className="font-medium text-[#21211F]">Fragen zu diesem Angebot?</p>
+                <p className="mt-1">
+                  Seniorenhof Iffwil:{' '}
+                  <a href={LOCATIONS.iffwil.address.phoneHref} className="text-[#738832] hover:underline">
+                    {LOCATIONS.iffwil.address.phone}
+                  </a>
                 </p>
-                <div className="mt-4 space-y-1 text-sm font-bold text-[#1B7576]">
-                  <p>Seniorenhof Iffwil: 031 761 09 55</p>
-                  <p>Seniorenhuus Moosseedorf: 031 859 57 34</p>
-                </div>
+                <p>
+                  Seniorenhuus Moosseedorf:{' '}
+                  <a href={LOCATIONS.moosseedorf.address.phoneHref} className="text-[#738832] hover:underline">
+                    {LOCATIONS.moosseedorf.address.phone}
+                  </a>
+                </p>
               </div>
             </div>
           </div>
@@ -287,8 +258,7 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
     );
   }
 
-  // Übersicht PFLEGT LÄBE
-  const overviewCards = [
+  const overviewList = [
     { ...OFFER_SECTIONS['pflege-betreuung'], path: '/pflegt-laebe/pflege-betreuung' },
     { ...OFFER_SECTIONS['betreutes-wohnen'], path: '/pflegt-laebe/betreutes-wohnen' },
     { ...OFFER_SECTIONS.tagesgastangebot, path: '/pflegt-laebe/tagesgastangebot' },
@@ -296,9 +266,9 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
     { ...OFFER_SECTIONS.alltagsgestaltung, path: '/pflegt-laebe/alltagsgestaltung' },
     {
       title: 'Gesundheit & Wohlfühlergänzungen',
-      lead: 'Medizinische Betreuung, Naturheilpraktik, Physiotherapie, Fusspflege und Coiffeur unter einem Dach.',
+      lead: 'Medizinische Betreuung, Naturheilpraktik, Physiotherapie, Fusspflege und Coiffeur direkt im Haus.',
       image: '/images/gartenfest-sommer.jpg',
-      imageAlt: 'Sonniger Garten im Seniorenhof',
+      imageAlt: 'Hofgarten im Sommer',
       path: '/pflegt-laebe/gesundheit-wohlfuehlergaenzungen',
     },
     { ...OFFER_SECTIONS.tierisches, path: '/pflegt-laebe/tierisches' },
@@ -309,40 +279,37 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
     <div>
       <PageHeader
         eyebrow="PFLEGT LÄBE"
-        title="Unser Angebot für ein lebenswertes Alter"
-        lead="Von liebevoller Langzeitpflege über betreutes Wohnen und Tagesgastplätze bis zu unserem offenen Hofcafé – entdecken Sie alle Angebote unserer beiden Häuser."
+        title="Unsere Angebote im Überblick"
+        lead="Wohnen, Pflege, Tagesgastplätze, Ferienzimmer, Alltagsgestaltung und Gastronomie im Seniorenhof Iffwil und im Seniorenhuus Moosseedorf."
         breadcrumbs={[{ label: 'PFLEGT LÄBE' }]}
       />
       <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT LÄBE" />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {overviewCards.map((card) => (
-            <Link
-              key={card.path}
-              to={card.path}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E3DF] bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <div className="divide-y divide-[#DCDAD2]">
+          {overviewList.map((item) => (
+            <article
+              key={item.path}
+              className="grid grid-cols-1 items-center gap-8 py-10 first:pt-0 md:grid-cols-12"
             >
-              <img
-                src={card.image}
-                alt={card.imageAlt}
-                className="h-48 w-full object-cover"
-              />
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <h2 className="text-xl font-bold text-[#1B7576] group-hover:text-[#21211F]">
-                    {card.title}
-                  </h2>
-                  <p className="mt-2.5 text-base leading-relaxed text-[#525450]">
-                    {card.lead}
-                  </p>
-                </div>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-base font-bold text-[#1B7576]">
-                  <span>Details ansehen</span>
-                  <ArrowRight className="h-4 w-4 text-[#F89728]" aria-hidden="true" />
-                </span>
+              <div className="md:col-span-4">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="h-48 w-full object-cover"
+                />
               </div>
-            </Link>
+              <div className="md:col-span-6">
+                <h2 className="text-2xl font-normal text-[#21211F]">{item.title}</h2>
+                <p className="mt-2 text-[17px] leading-relaxed text-[#575752]">{item.lead}</p>
+              </div>
+              <div className="md:col-span-2 md:text-right">
+                <Link to={item.path} className="text-arrow-link text-[15px]">
+                  <span>Mehr</span>
+                  <ThinArrow className="h-3 w-10" />
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
       </div>

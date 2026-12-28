@@ -9,59 +9,57 @@ export default function LegalPage({ type = 'impressum' }) {
         <PageHeader
           eyebrow="Rechtliches"
           title="Datenschutzerklärung"
-          lead="Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. Wir bearbeiten Personendaten sorgfältig und gemäss dem Schweizer Datenschutzgesetz (DSG)."
+          lead="Wir gehen sorgfältig mit Ihren Daten um und richten uns nach dem Schweizer Datenschutzgesetz (DSG)."
           breadcrumbs={[{ label: 'Datenschutz' }]}
         />
 
-        <div className="mx-auto max-w-4xl space-y-8 px-4 py-12 text-base leading-relaxed text-[#21211F] sm:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-3xl space-y-10 px-5 py-14 text-[17px] leading-relaxed text-[#575752] sm:px-8 lg:py-20">
           <section>
-            <h2 className="text-2xl font-bold text-[#1B7576]">1. Verantwortliche Stelle</h2>
-            <p className="mt-3 text-[#525450]">
-              Verantwortlich für die Datenbearbeitung auf dieser Webseite ist die{' '}
-              <strong className="text-[#21211F]">{COMPANY_INFO.name}</strong> (Seniorenhof Iffwil,{' '}
-              {LOCATIONS.iffwil.address.street}, {LOCATIONS.iffwil.address.zipCity}, und Seniorenhuus
-              Moosseedorf, {LOCATIONS.moosseedorf.address.street}, {LOCATIONS.moosseedorf.address.zipCity}).
+            <h2 className="text-xl font-medium text-[#21211F]">1. Verantwortliche Stelle</h2>
+            <p className="mt-3">
+              Verantwortlich für diese Webseite ist die{' '}
+              <strong className="font-medium text-[#21211F]">{COMPANY_INFO.name}</strong> (
+              {LOCATIONS.iffwil.name}, {LOCATIONS.iffwil.address.street},{' '}
+              {LOCATIONS.iffwil.address.zipCity}, sowie {LOCATIONS.moosseedorf.name},{' '}
+              {LOCATIONS.moosseedorf.address.street}, {LOCATIONS.moosseedorf.address.zipCity}).
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1B7576]">
-              2. Erhebung und Bearbeitung von Personendaten
+            <h2 className="text-xl font-medium text-[#21211F]">
+              2. Bearbeitung von Personendaten
             </h2>
-            <p className="mt-3 text-[#525450]">
-              Wir bearbeiten Personendaten, die Sie uns im Rahmen einer Kontaktaufnahme, Anmeldung,
-              Besichtigungsanfrage oder Bewerbung freiwillig mitteilen (z. B. Name, Telefonnummer,
-              E-Mail-Adresse, gewünschter Standort und Inhalt Ihrer Anfrage). Diese Daten werden
-              ausschliesslich zur Bearbeitung Ihres Anliegens verwendet und nicht ohne Ihre
-              Einwilligung an unbeteiligte Dritte weitergegeben.
+            <p className="mt-3">
+              Wenn Sie uns per Formular, Telefon oder E-Mail schreiben, verwenden wir Ihre Angaben
+              (z. B. Name, Telefonnummer, E-Mail-Adresse und Anliegen) ausschliesslich, um Ihre
+              Anfrage zu beantworten. Wir geben keine Daten ohne Ihr Einverständnis an unbeteiligte
+              Dritte weiter.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1B7576]">3. Aufbewahrung &amp; Datensicherheit</h2>
-            <p className="mt-3 text-[#525450]">
-              Wir treffen angemessene technische und organisatorische Sicherheitsmassnahmen, um Ihre
-              Daten vor unbefugtem Zugriff, Verlust oder Missbrauch zu schützen. Personendaten werden
-              nur so lange aufbewahrt, wie es für den jeweiligen Zweck oder aufgrund gesetzlicher
-              Vorgaben erforderlich ist.
+            <h2 className="text-xl font-medium text-[#21211F]">3. Aufbewahrung &amp; Sicherheit</h2>
+            <p className="mt-3">
+              Wir schützen Ihre Angaben mit geeigneten technischen und organisatorischen Massnahmen
+              und bewahren sie nur so lange auf, wie es für die Bearbeitung oder aufgrund
+              gesetzlicher Vorgaben nötig ist.
             </p>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-[#1B7576]">4. Ihre Rechte</h2>
-            <p className="mt-3 text-[#525450]">
-              Sie haben jederzeit das Recht auf Auskunft über Ihre bei uns gespeicherten Daten sowie
-              auf Berichtigung oder Löschung, sofern keine gesetzlichen Aufbewahrungspflichten
-              entgegenstehen. Wenden Sie sich dazu bitte direkt an{' '}
-              <a href={`mailto:${COMPANY_INFO.email}`} className="font-semibold text-[#1B7576] underline">
+            <h2 className="text-xl font-medium text-[#21211F]">4. Auskunft &amp; Löschung</h2>
+            <p className="mt-3">
+              Sie können jederzeit Auskunft über Ihre gespeicherten Daten verlangen oder deren
+              Berichtigung und Löschung beantragen. Schreiben Sie dazu an{' '}
+              <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#21211F] underline">
                 {COMPANY_INFO.email}
               </a>
               .
             </p>
           </section>
 
-          <div className="pt-4">
-            <Link to="/kontakt" className="btn-outline">
+          <div className="border-t border-[#DCDAD2] pt-6">
+            <Link to="/kontakt" className="btn-line">
               Zurück zum Kontakt
             </Link>
           </div>
@@ -75,15 +73,15 @@ export default function LegalPage({ type = 'impressum' }) {
       <PageHeader
         eyebrow="Rechtliches"
         title="Impressum"
-        lead="Angaben zur Betreiberin dieser Webseite und unseren beiden Standorten."
+        lead="Angaben zur Betreiberin dieser Webseite und zu unseren beiden Standorten."
         breadcrumbs={[{ label: 'Impressum' }]}
       />
 
-      <div className="mx-auto max-w-4xl space-y-8 px-4 py-12 text-base leading-relaxed text-[#21211F] sm:px-6 lg:px-8 lg:py-16">
-        <section className="rounded-2xl border border-[#E2E3DF] bg-[#F8F8F6] p-6 sm:p-8">
-          <h2 className="text-2xl font-bold text-[#1B7576]">Herausgeberin &amp; Trägerschaft</h2>
-          <p className="mt-3 font-bold text-[#21211F]">{COMPANY_INFO.name}</p>
-          <p className="text-[#525450]">
+      <div className="mx-auto max-w-3xl space-y-10 px-5 py-14 text-[17px] leading-relaxed text-[#575752] sm:px-8 lg:py-20">
+        <section className="border-b border-[#DCDAD2] pb-8">
+          <h2 className="text-xl font-medium text-[#21211F]">Trägerschaft &amp; Herausgeberin</h2>
+          <p className="mt-3 font-medium text-[#21211F]">{COMPANY_INFO.name}</p>
+          <p>
             Leitung: {COMPANY_INFO.leitung}
             <br />
             Web: {COMPANY_INFO.domain}
@@ -91,10 +89,10 @@ export default function LegalPage({ type = 'impressum' }) {
             E-Mail: {COMPANY_INFO.email}
           </p>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#E2E3DF] pt-6 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div>
-              <h3 className="font-bold text-[#1B7576]">{LOCATIONS.iffwil.name}</h3>
-              <p className="mt-1 text-[#525450]">
+              <h3 className="font-medium text-[#21211F]">{LOCATIONS.iffwil.name}</h3>
+              <p className="mt-1">
                 {LOCATIONS.iffwil.address.street}
                 <br />
                 {LOCATIONS.iffwil.address.zipCity}
@@ -103,8 +101,8 @@ export default function LegalPage({ type = 'impressum' }) {
               </p>
             </div>
             <div>
-              <h3 className="font-bold text-[#1B7576]">{LOCATIONS.moosseedorf.name}</h3>
-              <p className="mt-1 text-[#525450]">
+              <h3 className="font-medium text-[#21211F]">{LOCATIONS.moosseedorf.name}</h3>
+              <p className="mt-1">
                 {LOCATIONS.moosseedorf.address.street}
                 <br />
                 {LOCATIONS.moosseedorf.address.zipCity}
@@ -116,26 +114,23 @@ export default function LegalPage({ type = 'impressum' }) {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1B7576]">Haftungsausschluss</h2>
-          <p className="mt-3 text-[#525450]">
-            Alle Inhalte dieser Webseite wurden mit grösster Sorgfalt erstellt. Für die Richtigkeit,
-            Vollständigkeit und Aktualität der bereitgestellten Informationen übernehmen wir jedoch
-            keine Gewähr. Haftungsansprüche gegen die {COMPANY_INFO.name} wegen Schäden materieller
-            oder immaterieller Art werden im gesetzlich zulässigen Umfang ausgeschlossen.
+          <h2 className="text-xl font-medium text-[#21211F]">Haftungsausschluss</h2>
+          <p className="mt-3">
+            Alle Angaben auf dieser Webseite werden sorgfältig geprüft. Für die Richtigkeit,
+            Vollständigkeit und Aktualität können wir dennoch keine Gewähr übernehmen.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1B7576]">Urheberrechte</h2>
-          <p className="mt-3 text-[#525450]">
-            Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos, Logos und anderen
-            Dateien auf dieser Webseite gehören ausschliesslich der {COMPANY_INFO.name} oder den
-            speziell genannten Rechtsinhabern.
+          <h2 className="text-xl font-medium text-[#21211F]">Urheberrechte</h2>
+          <p className="mt-3">
+            Texte, Fotos und Logos auf dieser Webseite gehören der {COMPANY_INFO.name}. Eine
+            Weiterverwendung bedarf unserer vorgängigen Zustimmung.
           </p>
         </section>
 
-        <div className="pt-4">
-          <Link to="/datenschutz" className="btn-outline">
+        <div className="border-t border-[#DCDAD2] pt-6">
+          <Link to="/datenschutz" className="btn-line">
             Zur Datenschutzerklärung
           </Link>
         </div>
