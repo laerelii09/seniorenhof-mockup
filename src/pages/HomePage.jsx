@@ -1,381 +1,401 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Calendar, MapPin, Phone } from 'lucide-react';
 import HeroSlider from '../components/HeroSlider';
-import ThinArrow from '../components/ThinArrow';
-import { COMPANY_INFO, LOCATIONS } from '../data/locations';
+import Reveal from '../components/Reveal';
+import { LOCATIONS } from '../data/locations';
 import { EVENTS, NEWS_ITEMS } from '../data/content';
+
+const ORIENTATION_TILES = [
+  {
+    title: 'Pflege & Betreuung',
+    text: 'Ruhige, individuelle Begleitung rund um die Uhr in hellen Einzelzimmern.',
+    image: './images/ausblick-fenster.jpg',
+    alt: 'Blick aus einem Fenster im Seniorenhof in den grünen Hofgarten',
+    path: '/pflegt-laebe/pflege-betreuung',
+    linkLabel: 'Mehr erfahren →',
+    accent: 'border-t-[#F89728]',
+  },
+  {
+    title: 'Tagesgast & Ferien',
+    text: 'Einzelne Wochentage in Gemeinschaft oder ein Ferien- und Schnupperaufenthalt.',
+    image: './images/alltag-ausflug.jpg',
+    alt: 'Bewohnerinnen und Bewohner bei einem sonnigen Ausflug im Freien',
+    path: '/pflegt-laebe/tagesgastangebot',
+    linkLabel: 'Mehr erfahren →',
+    accent: 'border-t-[#BED73B]',
+  },
+  {
+    title: 'Freie Angebote',
+    text: 'Aktuell freie Zimmer, Wohnungen im Stöckli und Tagesgastplätze an beiden Standorten.',
+    image: './images/stoeckli-garten.jpg',
+    alt: 'Historisches Stöckli mit blühendem Obstbaum im Garten',
+    path: '/aktuelles/freie-angebote',
+    linkLabel: 'Freie Plätze ansehen →',
+    accent: 'border-t-[#1B7576]',
+  },
+];
 
 export default function HomePage() {
   const locationList = [LOCATIONS.iffwil, LOCATIONS.moosseedorf];
 
+  useEffect(() => {
+    document.title = 'Senecasa AG – Seniorenhof Iffwil & Seniorenhuus Moosseedorf';
+  }, []);
+
   return (
     <div>
-      {/* 1. Rotierender Hero-Bereich */}
+      {/* 1. Hero-Slider */}
       <HeroSlider />
 
-      {/* 2. Ruhiges redaktionelles Leitstatement (inspiriert von bad-ammannsegg.ch) */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24" aria-label="Leitgedanke">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="lg:ml-[18%] lg:max-w-3xl">
-            <span className="editorial-label">{COMPANY_INFO.name}</span>
-            <p className="mt-4 text-2xl font-light leading-[1.35] text-[#21211F] sm:text-3xl lg:text-[2.35rem]">
-              Bei uns wohnen ältere Menschen in überschaubaren Häusern – möglichst selbstständig,
-              in vertrauter Umgebung und mit verlässlicher Pflege.
-            </p>
-            <span className="editorial-rule editorial-rule--amber mt-8" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Alternierende Bild-Text-Sektionen für die wichtigsten Themen (ohne Card-Boxen) */}
-      <section className="bg-white pb-16 lg:pb-24" aria-label="Unsere Angebote">
-        <div className="mx-auto max-w-6xl space-y-20 px-5 sm:px-8 lg:space-y-28">
-          {/* Teaser 1: Text links, Foto rechts */}
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5 lg:pb-4">
-              <span className="editorial-label">PFLEGT LÄBE</span>
-              <h2 className="mt-3 text-2xl font-normal text-[#21211F] sm:text-3xl">
-                Pflege, Wohnen &amp; Tagesgäste
-              </h2>
-              <p className="mt-4 text-[17px] leading-relaxed text-[#575752]">
-                Ob für einen langfristigen Einzug, ein paar Ferientage oder einzelne Wochentage als
-                Tagesgast: Wir richten uns nach den Gewohnheiten unserer Bewohnerinnen und Bewohner.
-              </p>
-
-              <ul className="mt-6 space-y-1 border-t border-[#DCDAD2] pt-4 text-[17px]">
-                <li>
-                  <Link
-                    to="/pflegt-laebe/pflege-betreuung"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Pflege &amp; Betreuung
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-laebe/betreutes-wohnen"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Betreutes Wohnen
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-laebe/tagesgastangebot"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Tagesgastangebot
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-laebe/ferien-schnupperaufenthalt"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Ferien- oder Schnupperaufenthalt
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/aktuelles/freie-angebote"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Aktuell freie Angebote
-                  </Link>
-                </li>
-              </ul>
-
-              <Link to="/pflegt-laebe" className="text-arrow-link mt-5">
-                <span>Alle Angebote ansehen</span>
-                <ThinArrow />
-              </Link>
-            </div>
-
-            <div className="lg:col-span-7">
-              <img
-                src="/images/bewohner-gemeinschaft.jpg"
-                alt="Bewohnerinnen und Betreuerin sitzen zusammen am Tisch mit verschiedenen Hüten"
-                className="h-72 w-full object-cover sm:h-96 lg:h-[430px]"
-              />
-            </div>
-          </div>
-
-          {/* Teaser 2: Foto links, Text rechts */}
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="order-2 lg:order-1 lg:col-span-7">
-              <img
-                src="/images/hofcafe-innen.jpg"
-                alt="Das helle Hofcafé mit frischen Tulpen und gedeckten Tischen"
-                className="h-72 w-full object-cover sm:h-96 lg:h-[430px]"
-              />
-            </div>
-
-            <div className="order-1 lg:order-2 lg:col-span-5 lg:pb-4">
-              <span className="editorial-label">Essen &amp; Begegnung</span>
-              <h2 className="mt-3 text-2xl font-normal text-[#21211F] sm:text-3xl">
-                Kaffee und Gastronomie
-              </h2>
-              <p className="mt-4 text-[17px] leading-relaxed text-[#575752]">
-                In unserer Hofküche kochen wir jeden Tag frisch mit Zutaten aus der Region. Im
-                Hofcafé in Iffwil und in der Gartenstube in Moosseedorf sind Angehörige, Nachbarn
-                und Spaziergänger jederzeit willkommen.
-              </p>
-
-              <ul className="mt-6 space-y-1 border-t border-[#DCDAD2] pt-4 text-[17px]">
-                <li>
-                  <Link
-                    to="/pflegt-laebe/kaffee-gastronomie"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Hofcafé &amp; Gartenstube
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-laebe/alltagsgestaltung"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Alltagsgestaltung
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-laebe/tierisches"
-                    className="inline-flex min-h-[40px] items-center text-[#21211F] transition-colors hover:text-[#C9731A]"
-                  >
-                    Tierisches im Haus
-                  </Link>
-                </li>
-              </ul>
-
-              <Link to="/pflegt-laebe/kaffee-gastronomie" className="text-arrow-link mt-5">
-                <span>Mehr zu Küche &amp; Café</span>
-                <ThinArrow />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Unsere beiden Standorte (auf ruhigem Naturpapier #F7F6F2, ohne Schatten-Cards) */}
+      {/* 2. Einstieg & 3 bebilderte Orientierungskacheln */}
       <section
-        className="border-y border-[#DCDAD2] bg-[#F7F6F2] py-16 sm:py-20 lg:py-24"
-        aria-labelledby="standorte-heading"
+        className="border-b border-[#DADCDC] bg-white py-16 lg:py-24"
+        aria-labelledby="einstieg-heading"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
             <div className="max-w-2xl">
-              <span className="editorial-label">{COMPANY_INFO.claim}</span>
               <h2
-                id="standorte-heading"
-                className="mt-3 text-3xl font-light text-[#21211F] sm:text-4xl"
+                id="einstieg-heading"
+                className="text-2xl font-semibold text-[#1B7576] sm:text-3xl lg:text-[2.15rem]"
               >
-                Unsere beiden Standorte
+                Wohnen, Pflege und Alltag in Iffwil und Moosseedorf
               </h2>
+              <p className="mt-4 text-lg leading-relaxed text-[#525454]">
+                Unter dem Dach der Senecasa AG führen wir zwei überschaubare Häuser. Bei uns leben
+                ältere Menschen möglichst selbstständig, in vertrauter Umgebung und mit
+                verlässlicher Pflege rund um die Uhr.
+              </p>
             </div>
-            <Link to="/standorte/verbund-pflegt-laebe" className="text-arrow-link">
-              <span>Verbund PFLEGT LÄBE</span>
-              <ThinArrow />
-            </Link>
-          </div>
+          </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-14">
-            {locationList.map((loc) => (
-              <article key={loc.id} className="flex flex-col">
-                <Link
-                  to={`/standorte/${loc.slug}`}
-                  className="block overflow-hidden"
-                  aria-label={`${loc.fullName} ansehen`}
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {ORIENTATION_TILES.map((tile, index) => (
+              <Reveal key={tile.title} delay={index * 90}>
+                <article
+                  className={`tile-interactive flex h-full flex-col overflow-hidden rounded-sm border border-[#DADCDC] border-t-4 bg-white ${tile.accent}`}
                 >
-                  <img
-                    src={loc.heroImage}
-                    alt={`${loc.fullName} Aussenansicht`}
-                    className="h-64 w-full object-cover sm:h-76"
-                  />
-                </Link>
-
-                <div className="mt-6 flex flex-1 flex-col justify-between">
-                  <div>
+                  <Link to={tile.path} className="img-frame block" tabIndex={-1} aria-hidden="true">
                     <img
-                      src={loc.logo}
-                      alt={`Logo ${loc.fullName}`}
-                      className="h-12 w-auto"
+                      src={tile.image}
+                      alt={tile.alt}
+                      className="h-48 w-full object-cover"
                     />
-                    <p className="mt-4 text-[17px] leading-relaxed text-[#575752]">
-                      {loc.shortDescription}
-                    </p>
-                    <p className="mt-4 border-t border-[#DCDAD2] pt-4 text-[15px] text-[#21211F]">
-                      {loc.address.street}, {loc.address.zipCity} ·{' '}
-                      <a
-                        href={loc.address.phoneHref}
-                        className="font-medium text-[#738832] hover:underline"
-                      >
-                        Tel. {loc.address.phone}
-                      </a>
-                    </p>
-                  </div>
-
-                  <div className="mt-5">
-                    <Link to={`/standorte/${loc.slug}`} className="text-arrow-link">
-                      <span>Mehr zum {loc.name}</span>
-                      <ThinArrow />
+                  </Link>
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <h3 className="text-xl font-semibold text-[#21211F]">
+                        <Link to={tile.path} className="hover:text-[#1B7576]">
+                          {tile.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-2.5 text-[16px] leading-relaxed text-[#525454]">
+                        {tile.text}
+                      </p>
+                    </div>
+                    <Link to={tile.path} className="link-inline mt-4 text-[16px]">
+                      {tile.linkLabel}
                     </Link>
                   </div>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Aktuelles & Veranstaltungen (offene Spalten + feine Linien) */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24" aria-labelledby="aktuelles-heading">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="editorial-label">Aus beiden Häusern</span>
+      {/* 3. PFLEGT LÄBE: Text links, Bild-Kombination rechts */}
+      <section
+        className="border-b border-[#DADCDC] bg-[#F8F8F8] py-16 lg:py-24"
+        aria-labelledby="angebote-heading"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="lg:col-span-5">
               <h2
-                id="aktuelles-heading"
-                className="mt-3 text-3xl font-light text-[#21211F] sm:text-4xl"
+                id="angebote-heading"
+                className="text-2xl font-semibold text-[#1B7576] sm:text-3xl"
               >
-                Aktuelles &amp; Veranstaltungen
+                PFLEGT LÄBE – Angebote für den Alltag
               </h2>
-            </div>
-            <Link to="/aktuelles" className="text-arrow-link">
-              <span>Alles unter Aktuelles</span>
-              <ThinArrow />
-            </Link>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-14 lg:grid-cols-12">
-            {/* Neueste Beiträge */}
-            <div className="divide-y divide-[#DCDAD2] lg:col-span-7">
-              {NEWS_ITEMS.slice(0, 2).map((item) => (
-                <article
-                  key={item.id}
-                  className="grid grid-cols-1 gap-6 py-8 first:pt-0 sm:grid-cols-12"
-                >
-                  <div className="sm:col-span-5">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-44 w-full object-cover sm:h-40"
-                    />
-                  </div>
-                  <div className="sm:col-span-7">
-                    <p className="text-[13px] tracking-[0.06em] text-[#738832] uppercase">
-                      {item.date} · {item.location}
-                    </p>
-                    <h3 className="mt-1.5 text-xl font-medium text-[#21211F]">{item.title}</h3>
-                    <p className="mt-2 text-[16px] leading-relaxed text-[#575752]">
-                      {item.excerpt}
-                    </p>
-                    <Link to="/aktuelles/news" className="text-arrow-link mt-3 text-[15px]">
-                      <span>Weiterlesen</span>
-                      <ThinArrow className="h-3 w-10" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Kommende Termine */}
-            <div className="lg:col-span-5 lg:border-l lg:border-[#DCDAD2] lg:pl-10">
-              <p className="editorial-label">Nächste Termine</p>
-              <ul className="mt-4 divide-y divide-[#DCDAD2]">
-                {EVENTS.slice(0, 3).map((evt) => (
-                  <li key={evt.id} className="py-5 first:pt-2">
-                    <p className="text-[14px] font-medium text-[#C9731A]">
-                      {evt.date} · {evt.time}
-                    </p>
-                    <p className="mt-1 text-[17px] font-medium text-[#21211F]">{evt.title}</p>
-                    <p className="mt-0.5 text-[15px] text-[#575752]">{evt.location}</p>
-                  </li>
-                ))}
-              </ul>
-              <Link to="/aktuelles/veranstaltungen" className="text-arrow-link mt-4">
-                <span>Alle Veranstaltungen</span>
-                <ThinArrow />
+              <p className="mt-4 text-lg leading-relaxed text-[#525454]">
+                Ob für einen langfristigen Einzug, betreutes Wohnen im Stöckli, einen
+                Ferienaufenthalt oder einzelne Tage als Tagesgast: Wir richten uns nach den
+                persönlichen Gewohnheiten unserer Bewohnerinnen und Bewohner.
+              </p>
+              <Link to="/pflegt-laebe" className="link-inline mt-5">
+                Alle Angebote ansehen →
               </Link>
-            </div>
+            </Reveal>
+
+            <Reveal delay={100} className="grid grid-cols-1 gap-4 sm:grid-cols-12 lg:col-span-7">
+              <div className="img-frame sm:col-span-7">
+                <img
+                  src="./images/bewohner-gemeinschaft.jpg"
+                  alt="Bewohnerinnen und Betreuerin sitzen zusammen am Tisch mit verschiedenen Hüten"
+                  className="h-64 w-full object-cover sm:h-80"
+                />
+              </div>
+              <div className="img-frame sm:col-span-5">
+                <img
+                  src="./images/tierisches-kaninchen.jpg"
+                  alt="Bewohner am Holztisch mit kleinem schwarzem Zwergkaninchen"
+                  className="h-64 w-full object-cover sm:h-80"
+                />
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 6. PFLEGT SCHAFFÄ (ruhige salbeigrüne Fläche ohne Card-Optik) */}
+      {/* 4. Kaffee & Gastronomie: Bild-Kombination links, Text rechts */}
       <section
-        className="border-t border-[#DCDAD2] bg-[#F2F5E9] py-16 sm:py-20 lg:py-24"
-        aria-labelledby="schaffae-heading"
+        className="border-b border-[#DADCDC] bg-white py-16 lg:py-24"
+        aria-labelledby="gastronomie-heading"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <img
-                src="/images/team-senecasa.jpg"
-                alt="Vier Mitarbeitende der Senecasa AG stossen gemeinsam an"
-                className="h-72 w-full object-cover sm:h-96"
-              />
-            </div>
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="order-2 grid grid-cols-1 gap-4 sm:grid-cols-12 lg:order-1 lg:col-span-7">
+              <div className="img-frame sm:col-span-7">
+                <img
+                  src="./images/hofcafe-innen.jpg"
+                  alt="Das helle Hofcafé mit frischen Tulpen und gedeckten Tischen"
+                  className="h-64 w-full object-cover sm:h-80"
+                />
+              </div>
+              <div className="img-frame sm:col-span-5">
+                <img
+                  src="./images/gartenfest-sommer.jpg"
+                  alt="Sommerlicher Nachmittag im Hofgarten unter Pavillons"
+                  className="h-64 w-full object-cover sm:h-80"
+                />
+              </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
-              <span className="editorial-label">PFLEGT SCHAFFÄ</span>
+            <Reveal delay={100} className="order-1 lg:order-2 lg:col-span-5">
               <h2
-                id="schaffae-heading"
-                className="mt-3 text-3xl font-light text-[#21211F] sm:text-4xl"
+                id="gastronomie-heading"
+                className="text-2xl font-semibold text-[#1B7576] sm:text-3xl"
               >
-                Arbeiten im Seniorenhof und im Seniorenhuus
+                Kaffee und Gastronomie
               </h2>
-              <span className="editorial-rule editorial-rule--olive mt-5" aria-hidden="true" />
-              <p className="mt-5 text-[17px] leading-relaxed text-[#575752]">
-                In einem kleinen Haus kennt man sich beim Namen. Ob als Pflegefachperson, in der
-                Lehrzeit, im Praktikum, nach der Pensionierung oder als freiwillige Helferin – wir
-                freuen uns über Menschen, die gerne anpacken und ein offenes Ohr haben.
+              <p className="mt-4 text-lg leading-relaxed text-[#525454]">
+                In unserer Hofküche kochen wir jeden Tag frisch mit saisonalen Produkten aus der
+                Region. Das Hofcafé in Iffwil und die Gartenstube in Moosseedorf stehen allen offen
+                – Bewohnerinnen, Angehörigen, Nachbarn und Spaziergängern.
               </p>
+              <Link to="/pflegt-laebe/kaffee-gastronomie" className="link-inline mt-5">
+                Mehr zu Kaffee &amp; Gastronomie →
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
-              <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-1 border-t border-[#DCDAD2] pt-4 text-[16px] sm:grid-cols-2">
-                <li>
-                  <Link
-                    to="/pflegt-schaffae/freie-stellen"
-                    className="inline-flex min-h-[42px] items-center text-[#21211F] hover:text-[#C9731A]"
-                  >
-                    Freie Stellen
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-schaffae/lehrstellen"
-                    className="inline-flex min-h-[42px] items-center text-[#21211F] hover:text-[#C9731A]"
-                  >
-                    Lehrstellen
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-schaffae/praktikum"
-                    className="inline-flex min-h-[42px] items-center text-[#21211F] hover:text-[#C9731A]"
-                  >
-                    Praktikumsangebot
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/pflegt-schaffae/freiwilligenarbeit"
-                    className="inline-flex min-h-[42px] items-center text-[#21211F] hover:text-[#C9731A]"
-                  >
-                    Freiwilligenarbeit
-                  </Link>
-                </li>
-              </ul>
+      {/* 5. Unsere beiden Standorte: klarer Standort-Schriftzug + jeweiliges Logo rechts daneben */}
+      <section
+        className="border-b border-[#DADCDC] bg-[#F8F8F8] py-16 lg:py-24"
+        aria-labelledby="standorte-heading"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <h2 id="standorte-heading" className="text-2xl font-semibold text-[#1B7576] sm:text-3xl">
+              Unsere beiden Standorte
+            </h2>
+          </Reveal>
 
-              <div className="mt-7 flex flex-wrap items-center gap-5">
-                <Link to="/pflegt-schaffae/freie-stellen" className="btn-amber">
-                  Offene Stellen ansehen
-                </Link>
-                <Link to="/pflegt-schaffae/arbeitgeberin" className="text-arrow-link">
-                  <span>Mehr zur Arbeitgeberin</span>
-                  <ThinArrow className="h-3 w-10" />
+          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
+            {locationList.map((loc, index) => (
+              <Reveal key={loc.id} delay={index * 100}>
+                <article className="tile-interactive flex h-full flex-col overflow-hidden rounded-sm border border-[#DADCDC] bg-white">
+                  <Link
+                    to={`/standorte/${loc.slug}`}
+                    className="img-frame block"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <img
+                      src={loc.heroImage}
+                      alt={`${loc.fullName} Aussenansicht`}
+                      className="h-64 w-full object-cover sm:h-72"
+                    />
+                  </Link>
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <div className="flex items-center justify-between gap-4 border-b border-[#EAEAEA] pb-4">
+                        <h3 className="text-2xl font-semibold text-[#1B7576]">
+                          <Link to={`/standorte/${loc.slug}`} className="hover:text-[#21211F]">
+                            {loc.fullName}
+                          </Link>
+                        </h3>
+                        <img
+                          src={loc.logo}
+                          alt={`Logo ${loc.fullName}`}
+                          className="h-11 w-auto shrink-0 sm:h-12"
+                        />
+                      </div>
+
+                      <p className="mt-4 text-[17px] leading-relaxed text-[#525454]">
+                        {loc.shortDescription}
+                      </p>
+
+                      <div className="mt-4 space-y-1.5 text-[15px] text-[#21211F]">
+                        <p className="flex items-center gap-2">
+                          <MapPin className="h-4 w-4 shrink-0 text-[#F89728]" aria-hidden="true" />
+                          <span>
+                            {loc.address.street}, {loc.address.zipCity}
+                          </span>
+                        </p>
+                        <p className="flex items-center gap-2">
+                          <Phone className="h-4 w-4 shrink-0 text-[#1B7576]" aria-hidden="true" />
+                          <a href={loc.address.phoneHref} className="font-semibold hover:text-[#1B7576]">
+                            Tel. {loc.address.phone}
+                          </a>
+                        </p>
+                      </div>
+                    </div>
+
+                    <Link to={`/standorte/${loc.slug}`} className="link-inline mt-4">
+                      Zum {loc.fullName} →
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Aktuelles (Teaser + Weiterlesen) & Veranstaltungen */}
+      <section
+        className="border-b border-[#DADCDC] bg-white py-16 lg:py-24"
+        aria-labelledby="aktuelles-heading"
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2
+                  id="aktuelles-heading"
+                  className="text-2xl font-semibold text-[#1B7576] sm:text-3xl"
+                >
+                  Aktuelles
+                </h2>
+                <Link to="/aktuelles/news" className="link-inline text-[15px]">
+                  Alle Beiträge →
                 </Link>
               </div>
-            </div>
+
+              <div className="mt-6 space-y-5">
+                {NEWS_ITEMS.slice(0, 2).map((item) => (
+                  <article
+                    key={item.id}
+                    className="tile-interactive grid grid-cols-1 overflow-hidden rounded-sm border border-[#DADCDC] bg-white sm:grid-cols-12"
+                  >
+                    <Link
+                      to={`/aktuelles/news/${item.id}`}
+                      className="img-frame block sm:col-span-4"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-44 w-full object-cover sm:h-full"
+                      />
+                    </Link>
+                    <div className="flex flex-col justify-between p-5 sm:col-span-8">
+                      <div>
+                        <p className="text-xs font-semibold text-[#525454]">
+                          {item.date} · {item.location}
+                        </p>
+                        <h3 className="mt-1.5 text-lg font-semibold text-[#21211F]">
+                          <Link
+                            to={`/aktuelles/news/${item.id}`}
+                            className="hover:text-[#1B7576]"
+                          >
+                            {item.title}
+                          </Link>
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-[#525454]">
+                          {item.excerpt}
+                        </p>
+                      </div>
+                      <Link
+                        to={`/aktuelles/news/${item.id}`}
+                        className="link-inline mt-2 text-[15px]"
+                      >
+                        Weiterlesen →
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal delay={100} className="lg:col-span-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-2xl font-semibold text-[#1B7576] sm:text-3xl">
+                  Veranstaltungen
+                </h2>
+                <Link to="/aktuelles/veranstaltungen" className="link-inline text-[15px]">
+                  Alle Termine →
+                </Link>
+              </div>
+
+              <div className="mt-6 space-y-4">
+                {EVENTS.slice(0, 3).map((evt, index) => (
+                  <article
+                    key={evt.id}
+                    className={`tile-interactive rounded-sm border border-[#DADCDC] border-l-4 bg-[#F8F8F8] p-5 ${
+                      index % 2 === 0 ? 'border-l-[#F89728]' : 'border-l-[#BED73B]'
+                    }`}
+                  >
+                    <p className="flex items-center gap-2 text-sm font-semibold text-[#1B7576]">
+                      <Calendar className="h-4 w-4 shrink-0 text-[#F89728]" aria-hidden="true" />
+                      <span>
+                        {evt.date} · {evt.time}
+                      </span>
+                    </p>
+                    <h3 className="mt-2 text-lg font-semibold text-[#21211F]">{evt.title}</h3>
+                    <p className="mt-1 text-sm text-[#525454]">{evt.location}</p>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. PFLEGT SCHAFFÄ */}
+      <section className="bg-[#F8F8F8] py-16 lg:py-24" aria-labelledby="schaffae-heading">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <Reveal className="img-frame lg:col-span-6">
+              <img
+                src="./images/team-senecasa.jpg"
+                alt="Vier Mitarbeitende der Senecasa AG stossen gemeinsam an"
+                className="h-72 w-full object-cover object-left sm:h-96"
+              />
+            </Reveal>
+
+            <Reveal delay={100} className="lg:col-span-6">
+              <h2
+                id="schaffae-heading"
+                className="text-2xl font-semibold text-[#1B7576] sm:text-3xl"
+              >
+                PFLEGT SCHAFFÄ – Arbeiten bei uns
+              </h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#525454]">
+                In einem kleinen Haus kennt man sich beim Namen. Ob als Pflegefachperson, in der
+                Lehre, im Praktikum, nach der Pensionierung oder als freiwillige Helferin – wir
+                freuen uns über Menschen, die gerne anpacken und ein offenes Ohr haben.
+              </p>
+              <Link to="/pflegt-schaffae/freie-stellen" className="link-inline mt-5">
+                Zu den offenen Stellen →
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>

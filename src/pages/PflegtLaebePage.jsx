@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import SectionTabs from '../components/SectionTabs';
-import ThinArrow from '../components/ThinArrow';
+import Reveal from '../components/Reveal';
 import { HEALTH_WELLNESS_OFFERS } from '../data/content';
-import { LOCATIONS } from '../data/locations';
 
 const TABS = [
   { label: 'Übersicht', path: '/pflegt-laebe' },
@@ -21,8 +20,10 @@ const OFFER_SECTIONS = {
   'pflege-betreuung': {
     title: 'Pflege & Betreuung',
     lead: 'Ruhige, verlässliche Pflege rund um die Uhr – abgestimmt auf das, was jede Bewohnerin und jeder Bewohner braucht.',
-    image: '/images/ausblick-fenster.jpg',
+    image: './images/ausblick-fenster.jpg',
     imageAlt: 'Blick durch das Holzfenster auf den grünen Garten',
+    secondaryImage: './images/seniorenhof-aussen.jpg',
+    secondaryAlt: 'Seniorenhof Iffwil im Grünen',
     paragraphs: [
       'Im Seniorenhof Iffwil und im Seniorenhuus Moosseedorf begleiten wir Menschen mit unterschiedlichem Pflegebedarf – von kleiner Hilfe im Alltag bis zur umfassenden Pflege und einer ruhigen Begleitung in der letzten Lebensphase.',
       'Unsere Pflegenden betreuen ihre festen Gruppen. So entstehen Vertrauen und Kontinuität – und auch Angehörige wissen immer, an wen sie sich wenden können.',
@@ -37,8 +38,10 @@ const OFFER_SECTIONS = {
   'betreutes-wohnen': {
     title: 'Betreutes Wohnen',
     lead: 'Eigenständig in der eigenen Wohnung leben – und wissen, dass im Haus jemand da ist, wenn man Hilfe braucht.',
-    image: '/images/stoeckli-garten.jpg',
+    image: './images/stoeckli-garten.jpg',
     imageAlt: 'Das Stöckli mit blühendem Obstbaum im Garten',
+    secondaryImage: './images/seniorenhuus-aussen.jpg',
+    secondaryAlt: 'Seniorenhuus Moosseedorf mit Balkonen',
     paragraphs: [
       'Unsere Wohnungen im Hof, im Stöckli in Iffwil und im Seniorenhuus Moosseedorf eignen sich für Menschen, die noch selbstständig sind, sich aber mehr Sicherheit und gelegentliche Gesellschaft wünschen.',
       'Sie entscheiden selbst, welche Leistungen Sie beziehen möchten: vom Notruf über das Mittagessen im Hofcafé bis zur Wohnungsreinigung oder Pflegeunterstützung.',
@@ -53,8 +56,10 @@ const OFFER_SECTIONS = {
   tagesgastangebot: {
     title: 'Tagesgastangebot',
     lead: 'Einzelne Tage in guter Gesellschaft verbringen – und pflegende Angehörige gezielt entlasten.',
-    image: '/images/bewohner-gemeinschaft.jpg',
+    image: './images/bewohner-gemeinschaft.jpg',
     imageAlt: 'Bewohnerinnen und Betreuerin beim gemeinsamen Nachmittag am Tisch',
+    secondaryImage: './images/hofcafe-innen.jpg',
+    secondaryAlt: 'Helles Hofcafé für gemeinsame Mahlzeiten',
     paragraphs: [
       'Als Tagesgast kommen Sie an einem oder mehreren Wochentagen zu uns, ohne umzuziehen. Sie essen mit uns zu Mittag, trinken am Nachmittag einen Kaffee, machen bei Lust und Laune bei den Aktivitäten mit und können sich zwischendurch ausruhen.',
       'Für Angehörige bedeutet das ein paar verlässliche Stunden für sich – mit der Ruhe, dass ihre Liebsten gut aufgehoben sind.',
@@ -69,8 +74,10 @@ const OFFER_SECTIONS = {
   'ferien-schnupperaufenthalt': {
     title: 'Ferien- oder Schnupperaufenthalt',
     lead: 'Für ein paar Tage oder Wochen zu uns kommen – zur Erholung, als Entlastung oder zum unverbindlichen Kennenlernen.',
-    image: '/images/seniorenhuus-garten.jpg',
+    image: './images/seniorenhuus-garten.jpg',
     imageAlt: 'Eingangsbereich und Garten des Seniorenhuus in Moosseedorf',
+    secondaryImage: './images/gartenfest-sommer.jpg',
+    secondaryAlt: 'Sommerlicher Sitzplatz im Hofgarten',
     paragraphs: [
       'Nach einem Spitalaufenthalt, während der Ferien von Angehörigen oder einfach, um das Leben bei uns in Ruhe auszuprobieren: In unseren möblierten Ferienzimmern sind Sie für kürzere oder längere Zeit zu Gast.',
       'Alle Mahlzeiten, Pflegeleistungen und Alltagsangebote sind dabei. Viele unserer heutigen Bewohnerinnen und Bewohner haben das Haus zuerst über einen Schnupperaufenthalt kennengelernt.',
@@ -85,8 +92,10 @@ const OFFER_SECTIONS = {
   alltagsgestaltung: {
     title: 'Alltagsgestaltung',
     lead: 'Gemeinsam kochen, jassen, spazieren gehen oder einfach draussen sitzen – jeder Tag darf leicht bleiben.',
-    image: '/images/alltag-ausflug.jpg',
+    image: './images/alltag-ausflug.jpg',
     imageAlt: 'Bewohnerinnen und Bewohner bei einem sonnigen Ausflug draussen mit Hund',
+    secondaryImage: './images/bewohner-gemeinschaft.jpg',
+    secondaryAlt: 'Gemeinsamer Nachmittag am Tisch',
     paragraphs: [
       'Bei uns gibt es keinen gedrängten Animationsplan. Wir orientieren uns an den Jahreszeiten und an dem, was den Bewohnerinnen und Bewohnern Freude macht.',
       'Mal geht es auf einen Ausflug an den Moossee, mal wird zusammen gebacken, gesungen, gejasst oder im Garten gearbeitet. Niemand muss mitmachen – wer lieber liest oder die Ruhe geniesst, tut genau das.',
@@ -101,8 +110,10 @@ const OFFER_SECTIONS = {
   tierisches: {
     title: 'Tierisches',
     lead: 'Tiere bringen Ruhe, Nähe und spontane Freude in unsere Stuben.',
-    image: '/images/tierisches-kaninchen.jpg',
+    image: './images/tierisches-kaninchen.jpg',
     imageAlt: 'Bewohner am Holztisch mit kleinem schwarzem Zwergkaninchen neben der Kaffeetasse',
+    secondaryImage: './images/alltag-ausflug.jpg',
+    secondaryAlt: 'Freundlicher Golden Retriever beim gemeinsamen Ausflug',
     paragraphs: [
       'Viele unserer Bewohnerinnen und Bewohner sind mit Tieren aufgewachsen. Wenn ein freundlicher Hund durch die Stube läuft oder ein kleines Kaninchen auf dem Tisch gestreichelt wird, löst das oft sofort ein Lächeln aus.',
       'Gut erzogene Besuchshunde von Angehörigen und Mitarbeitenden sind bei uns willkommen. Auch regelmässige Tierbesuche gehören fest zu unserem Alltag.',
@@ -117,8 +128,10 @@ const OFFER_SECTIONS = {
   'kaffee-gastronomie': {
     title: 'Kaffee und Gastronomie',
     lead: 'Jeden Tag frisch gekocht – im öffentlichen Hofcafé in Iffwil und in der Gartenstube in Moosseedorf.',
-    image: '/images/hofcafe-innen.jpg',
+    image: './images/hofcafe-innen.jpg',
     imageAlt: 'Helles Hofcafé mit Tulpenstrauss und gedeckten Tischen',
+    secondaryImage: './images/gartenfest-sommer.jpg',
+    secondaryAlt: 'Gartenwirtschaft im Hofgarten im Sommer',
     paragraphs: [
       'In unserer eigenen Hofküche wird täglich frisch, saisonal und ohne Umwege gekocht. Wir achten auf gewohnte Schweizer Hausmannskost ebenso wie auf persönliche Vorlieben und nötige Diäten.',
       'Das Hofcafé in Iffwil und die Gartenstube in Moosseedorf stehen nicht nur Bewohnenden offen: Angehörige, Nachbarn und Spaziergänger sind auf einen Kaffee, ein Stück Kuchen oder ein Mittagessen herzlich willkommen.',
@@ -137,7 +150,6 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
     return (
       <div>
         <PageHeader
-          eyebrow="PFLEGT LÄBE"
           title="Gesundheit & Wohlfühlergänzungen"
           lead="Ärztliche Betreuung, sanfte naturheilpraktische Pflege, Physiotherapie, Fusspflege und Coiffeur – direkt bei uns im Haus."
           breadcrumbs={[
@@ -147,34 +159,48 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
         />
         <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT LÄBE" />
 
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
-          <div className="divide-y divide-[#DCDAD2]">
-            {HEALTH_WELLNESS_OFFERS.map((offer) => (
-              <article
-                key={offer.title}
-                className="grid grid-cols-1 gap-4 py-8 first:pt-0 md:grid-cols-12"
-              >
-                <h2 className="text-xl font-medium text-[#21211F] md:col-span-4">
-                  {offer.title}
-                </h2>
-                <p className="text-[17px] leading-relaxed text-[#575752] md:col-span-8">
-                  {offer.description}
-                </p>
-              </article>
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+          <Reveal className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="img-frame">
+              <img
+                src="./images/ausblick-fenster.jpg"
+                alt="Ruhiger Ausblick in den Hofgarten"
+                className="h-64 w-full object-cover"
+              />
+            </div>
+            <div className="img-frame">
+              <img
+                src="./images/gartenfest-sommer.jpg"
+                alt="Begegnungen im grünen Hofgarten"
+                className="h-64 w-full object-cover"
+              />
+            </div>
+          </Reveal>
+
+          <div className="divide-y divide-[#DADCDC]">
+            {HEALTH_WELLNESS_OFFERS.map((offer, index) => (
+              <Reveal key={offer.title} delay={index * 60}>
+                <article className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12">
+                  <h2 className="text-xl font-semibold text-[#1B7576] md:col-span-4">
+                    {offer.title}
+                  </h2>
+                  <p className="max-w-2xl text-[17px] leading-relaxed text-[#525454] md:col-span-8">
+                    {offer.description}
+                  </p>
+                </article>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-14 border-t border-[#DCDAD2] pt-10">
-            <p className="max-w-2xl text-[17px] text-[#575752]">
+          <Reveal className="mt-10 border-t border-[#DADCDC] pt-8">
+            <p className="max-w-2xl text-[17px] text-[#525454]">
               Alle Termine mit Ärztinnen, Physiotherapie, Podologie oder Coiffeur organisieren wir
               auf Wunsch direkt für Sie.
             </p>
-            <div className="mt-6">
-              <Link to="/kontakt" className="btn-amber">
-                Fragen besprechen
-              </Link>
-            </div>
-          </div>
+            <Link to="/kontakt" className="link-inline mt-3">
+              Fragen besprechen →
+            </Link>
+          </Reveal>
         </div>
       </div>
     );
@@ -185,7 +211,6 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
     return (
       <div>
         <PageHeader
-          eyebrow="PFLEGT LÄBE"
           title={content.title}
           lead={content.lead}
           breadcrumbs={[
@@ -195,63 +220,47 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
         />
         <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT LÄBE" />
 
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="space-y-4 text-[18px] leading-relaxed text-[#21211F]">
+            <Reveal className="lg:col-span-7">
+              <div className="max-w-2xl space-y-4 text-[18px] leading-relaxed text-[#21211F]">
                 {content.paragraphs.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
               </div>
 
-              <div className="mt-10 border-t border-[#DCDAD2] pt-8">
-                <p className="editorial-label">Auf einen Blick</p>
-                <ul className="mt-4 space-y-3 text-[17px] text-[#575752]">
+              <div className="mt-8 border-t border-[#DADCDC] pt-8">
+                <h2 className="text-xl font-semibold text-[#1B7576]">Auf einen Blick</h2>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-[17px] text-[#525454]">
                   {content.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3">
-                      <span
-                        className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9731A]"
-                        aria-hidden="true"
-                      />
-                      <span>{bullet}</span>
-                    </li>
+                    <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-10 flex flex-wrap items-center gap-6">
-                <Link to="/kontakt" className="btn-amber">
-                  Unverbindlich anfragen
-                </Link>
-                <Link to="/aktuelles/freie-angebote" className="text-arrow-link">
-                  <span>Freie Plätze ansehen</span>
-                  <ThinArrow className="h-3 w-10" />
-                </Link>
-              </div>
-            </div>
+              <Link to="/kontakt" className="link-inline mt-6">
+                Unverbindlich anfragen →
+              </Link>
+            </Reveal>
 
-            <div className="lg:col-span-5">
-              <img
-                src={content.image}
-                alt={content.imageAlt}
-                className="h-80 w-full object-cover sm:h-96"
-              />
-              <div className="mt-6 border-t border-[#DCDAD2] pt-5 text-[15px] text-[#575752]">
-                <p className="font-medium text-[#21211F]">Fragen zu diesem Angebot?</p>
-                <p className="mt-1">
-                  Seniorenhof Iffwil:{' '}
-                  <a href={LOCATIONS.iffwil.address.phoneHref} className="text-[#738832] hover:underline">
-                    {LOCATIONS.iffwil.address.phone}
-                  </a>
-                </p>
-                <p>
-                  Seniorenhuus Moosseedorf:{' '}
-                  <a href={LOCATIONS.moosseedorf.address.phoneHref} className="text-[#738832] hover:underline">
-                    {LOCATIONS.moosseedorf.address.phone}
-                  </a>
-                </p>
+            <Reveal delay={100} className="space-y-5 lg:col-span-5">
+              <div className="img-frame">
+                <img
+                  src={content.image}
+                  alt={content.imageAlt}
+                  className="h-72 w-full object-cover sm:h-80"
+                />
               </div>
-            </div>
+              {content.secondaryImage && (
+                <div className="img-frame">
+                  <img
+                    src={content.secondaryImage}
+                    alt={content.secondaryAlt}
+                    className="h-52 w-full object-cover"
+                  />
+                </div>
+              )}
+            </Reveal>
           </div>
         </div>
       </div>
@@ -267,7 +276,7 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
     {
       title: 'Gesundheit & Wohlfühlergänzungen',
       lead: 'Medizinische Betreuung, Naturheilpraktik, Physiotherapie, Fusspflege und Coiffeur direkt im Haus.',
-      image: '/images/gartenfest-sommer.jpg',
+      image: './images/gartenfest-sommer.jpg',
       imageAlt: 'Hofgarten im Sommer',
       path: '/pflegt-laebe/gesundheit-wohlfuehlergaenzungen',
     },
@@ -278,38 +287,31 @@ export default function PflegtLaebePage({ section = 'uebersicht' }) {
   return (
     <div>
       <PageHeader
-        eyebrow="PFLEGT LÄBE"
-        title="Unsere Angebote im Überblick"
+        title="PFLEGT LÄBE – Unsere Angebote"
         lead="Wohnen, Pflege, Tagesgastplätze, Ferienzimmer, Alltagsgestaltung und Gastronomie im Seniorenhof Iffwil und im Seniorenhuus Moosseedorf."
         breadcrumbs={[{ label: 'PFLEGT LÄBE' }]}
       />
       <SectionTabs items={TABS} ariaLabel="Unterseiten PFLEGT LÄBE" />
 
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
-        <div className="divide-y divide-[#DCDAD2]">
-          {overviewList.map((item) => (
-            <article
-              key={item.path}
-              className="grid grid-cols-1 items-center gap-8 py-10 first:pt-0 md:grid-cols-12"
-            >
-              <div className="md:col-span-4">
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  className="h-48 w-full object-cover"
-                />
-              </div>
-              <div className="md:col-span-6">
-                <h2 className="text-2xl font-normal text-[#21211F]">{item.title}</h2>
-                <p className="mt-2 text-[17px] leading-relaxed text-[#575752]">{item.lead}</p>
-              </div>
-              <div className="md:col-span-2 md:text-right">
-                <Link to={item.path} className="text-arrow-link text-[15px]">
-                  <span>Mehr</span>
-                  <ThinArrow className="h-3 w-10" />
-                </Link>
-              </div>
-            </article>
+      <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+        <div className="divide-y divide-[#DADCDC]">
+          {overviewList.map((item, index) => (
+            <Reveal key={item.path} delay={index * 40}>
+              <article className="grid grid-cols-1 items-center gap-8 py-8 first:pt-0 md:grid-cols-12">
+                <div className="img-frame md:col-span-4">
+                  <img src={item.image} alt={item.imageAlt} className="h-48 w-full object-cover" />
+                </div>
+                <div className="md:col-span-8">
+                  <h2 className="text-xl font-semibold text-[#1B7576]">{item.title}</h2>
+                  <p className="mt-2 max-w-2xl text-[17px] leading-relaxed text-[#525454]">
+                    {item.lead}
+                  </p>
+                  <Link to={item.path} className="link-inline mt-2 text-[15px]">
+                    Mehr erfahren →
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

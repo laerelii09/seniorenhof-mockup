@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { HashRouter, Link, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
@@ -12,21 +12,16 @@ import LegalPage from './pages/LegalPage';
 
 function NotFoundPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-24 sm:px-8">
-      <span className="editorial-label">Seite nicht gefunden</span>
-      <h1 className="mt-3 text-3xl font-light text-[#21211F] sm:text-4xl">
-        Diese Seite wurde leider nicht gefunden
-      </h1>
-      <span className="editorial-rule editorial-rule--amber mt-6" aria-hidden="true" />
-      <p className="mt-6 text-[17px] text-[#575752]">
-        Über die Startseite gelangen Sie wieder zu allen Angeboten und Standorten.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-4">
-        <Link to="/" className="btn-amber">
-          Zur Startseite
-        </Link>
-        <Link to="/kontakt" className="btn-line">
-          Kontakt
+    <div className="mx-auto max-w-6xl px-6 py-20">
+      <div className="max-w-2xl">
+        <h1 className="text-3xl font-semibold text-[#1B7576] sm:text-4xl">
+          Diese Seite wurde leider nicht gefunden
+        </h1>
+        <p className="mt-4 text-[17px] text-[#525454]">
+          Über die Startseite gelangen Sie wieder zu allen Angeboten und Standorten.
+        </p>
+        <Link to="/" className="link-inline mt-6">
+          Zur Startseite →
         </Link>
       </div>
     </div>
@@ -35,7 +30,7 @@ function NotFoundPage() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>
@@ -44,6 +39,7 @@ export default function App() {
           {/* Aktuelles */}
           <Route path="/aktuelles" element={<AktuellesPage section="uebersicht" />} />
           <Route path="/aktuelles/news" element={<AktuellesPage section="news" />} />
+          <Route path="/aktuelles/news/:id" element={<AktuellesPage section="news-detail" />} />
           <Route
             path="/aktuelles/veranstaltungen"
             element={<AktuellesPage section="veranstaltungen" />}
@@ -152,6 +148,6 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

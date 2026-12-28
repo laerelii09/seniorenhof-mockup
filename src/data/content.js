@@ -9,7 +9,7 @@ export const NEWS_ITEMS = [
       'Unter den Pavillons im Hofgarten sassen Bewohnerinnen, Angehörige und Nachbarn aus Iffwil zusammen – bei Bratwurst, Salaten und Musik.',
     content:
       'Bei warmem Sommerwetter kamen im Hofgarten rund hundert Gäste zusammen. Aus der Hofküche gab es frische Salate, Grilliertes und hausgemachte Glace. Schön war vor allem das unkomplizierte Miteinander: Vom kleinen Enkelkind bis zur ältesten Bewohnerin wurde geredet, gelacht und angestossen.',
-    image: '/images/gartenfest-sommer.jpg',
+    image: './images/gartenfest-sommer.jpg',
   },
   {
     id: 'hut-nachmittag',
@@ -21,7 +21,7 @@ export const NEWS_ITEMS = [
       'Eine Kiste voller alter und neuer Hüte sorgte an einem Nachmittag für viel Gelächter und Erinnerungen an frühere Sonntagsausflüge.',
     content:
       'Vom Strohhut bis zum roten Sonnenhut wurde alles ausprobiert und kommentiert. Schnell kamen alte Geschichten auf den Tisch: wann man früher Hut trug, wer in der Familie welchen Kopf hatte und wo man sonntags hinging. Dazu gab es Kaffee und frischen Zopf.',
-    image: '/images/bewohner-gemeinschaft.jpg',
+    image: './images/bewohner-gemeinschaft.jpg',
   },
   {
     id: 'tierischer-besuch',
@@ -33,7 +33,7 @@ export const NEWS_ITEMS = [
       'Wenn ein Zwergkaninchen oder ein Besuchshund durch die Stube streift, braucht es oft gar keine grossen Worte.',
     content:
       'Viele unserer Bewohnerinnen und Bewohner hatten früher selbst Tiere auf dem Hof oder zu Hause. Wenn ein kleines Kaninchen ruhig neben der Kaffeetasse sitzt oder ein Hund gestreichelt werden will, sorgt das sofort für ruhige, schöne Momente.',
-    image: '/images/tierisches-kaninchen.jpg',
+    image: './images/tierisches-kaninchen.jpg',
   },
   {
     id: 'team-jubilaeum',
@@ -45,7 +45,7 @@ export const NEWS_ITEMS = [
       'Gute Pflege steht und fällt mit den Menschen, die sie leisten. Wir danken unserem Team für die Treue über viele Jahre.',
     content:
       'Dass sich unsere Bewohnerinnen und Bewohner gut aufgehoben fühlen, verdanken wir vor allem einem stabilen Team. Viele Mitarbeitende in Pflege, Küche und Hauswirtschaft sind seit Jahren bei uns – darauf haben wir gerne gemeinsam angestossen.',
-    image: '/images/team-senecasa.jpg',
+    image: './images/team-senecasa.jpg',
   },
 ];
 
