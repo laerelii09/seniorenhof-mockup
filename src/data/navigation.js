@@ -1,0 +1,70 @@
+export const NAVIGATION_ITEMS = [
+  {
+    id: 'aktuelles',
+    label: 'Aktuelles',
+    path: '/aktuelles',
+    children: [
+      { label: 'News', path: '/aktuelles/news', description: 'Einblicke und Neuigkeiten aus beiden Häusern' },
+      { label: 'Veranstaltungen', path: '/aktuelles/veranstaltungen', description: 'Feste, Konzerte und offene Treffpunkte' },
+      { label: 'Freie Stellen', path: '/aktuelles/freie-stellen', description: 'Aktuelle offene Positionen in Iffwil und Moosseedorf' },
+      { label: 'Freie Angebote', path: '/aktuelles/freie-angebote', description: 'Aktuell freie Zimmer, Wohnungen und Tagesgastplätze' },
+    ],
+  },
+  {
+    id: 'ueber-uns',
+    label: 'Über uns',
+    path: '/ueber-uns',
+    children: [
+      { label: 'Philosophie', path: '/ueber-uns/philosophie', description: 'Wie zu Hause – mit der Sicherheit einer professionellen Pflege' },
+      { label: 'Geschichte', path: '/ueber-uns/geschichte', description: 'Vom Chorrichterhof zum Verbund PFLEGT LÄBE' },
+      { label: 'Trägerschaft', path: '/ueber-uns/traegerschaft', description: 'Die Senecasa AG als verlässliche Trägerin' },
+      { label: 'Team', path: '/ueber-uns/team', description: 'Die Menschen hinter dem Seniorenhof und dem Seniorenhuus' },
+      { label: 'Bewohner-Gemeinschaften', path: '/ueber-uns/bewohner-gemeinschaften', description: 'Familiäre Hausgemeinschaften mit echtem Miteinander' },
+    ],
+  },
+  {
+    id: 'standorte',
+    label: 'Standorte',
+    path: '/standorte',
+    children: [
+      { label: 'Seniorenhof Iffwil', path: '/standorte/seniorenhof-iffwil', description: 'PFLEGT LÄBE IM DORF – Dorf 18, 3305 Iffwil' },
+      { label: 'Seniorenhuus Moosseedorf', path: '/standorte/seniorenhuus-moosseedorf', description: 'PFLEGT LÄBE AM MOOSSEE – Badweg 5, 3302 Moosseedorf' },
+      { label: 'Verbund PFLEGT LÄBE', path: '/standorte/verbund-pflegt-laebe', description: 'Unser regionales Netzwerk für lebenswertes Wohnen im Alter' },
+    ],
+  },
+  {
+    id: 'pflegt-laebe',
+    label: 'PFLEGT LÄBE',
+    path: '/pflegt-laebe',
+    children: [
+      { label: 'Pflege & Betreuung', path: '/pflegt-laebe/pflege-betreuung', description: 'Individuelle Pflege rund um die Uhr in wohnlicher Atmosphäre' },
+      { label: 'Betreutes Wohnen', path: '/pflegt-laebe/betreutes-wohnen', description: 'Selbstständig wohnen mit wählbaren Dienstleistungen' },
+      { label: 'Tagesgastangebot', path: '/pflegt-laebe/tagesgastangebot', description: 'Gemeinschaft erleben und Angehörige gezielt entlasten' },
+      { label: 'Ferien- oder Schnupperaufenthalt', path: '/pflegt-laebe/ferien-schnupperaufenthalt', description: 'Kurzzeitpflege, Erholung oder unverbindliches Kennenlernen' },
+      { label: 'Alltagsgestaltung', path: '/pflegt-laebe/alltagsgestaltung', description: 'Ausflüge, kreatives Gestalten und gelebter Alltag' },
+      { label: 'Gesundheit & Wohlfühlergänzungen', path: '/pflegt-laebe/gesundheit-wohlfuehlergaenzungen', description: 'Medizin, Naturheilpraktik, Physiotherapie, Fusspflege & Coiffeur' },
+      { label: 'Tierisches', path: '/pflegt-laebe/tierisches', description: 'Tierbesuche und tierische Begleiter im Alltag' },
+      { label: 'Kaffee und Gastronomie', path: '/pflegt-laebe/kaffee-gastronomie', description: 'Offenes Hofcafé, Hofküche und gemütliche Gartenstube' },
+    ],
+  },
+  {
+    id: 'pflegt-schaffae',
+    label: 'PFLEGT SCHAFFÄ',
+    path: '/pflegt-schaffae',
+    children: [
+      { label: 'Die Senecasa AG als Arbeitgeberin', path: '/pflegt-schaffae/arbeitgeberin', description: 'Wertschätzende Kultur, flache Hierarchien und Sinn' },
+      { label: 'Freie Stellen', path: '/pflegt-schaffae/freie-stellen', description: 'Aktuelle Stellenangebote in Pflege, Hotellerie & Küche' },
+      { label: 'Angebote für Pensionierte oder Wiedereinsteigerinnen', path: '/pflegt-schaffae/pensionierte-wiedereinsteigerinnen', description: 'Flexible Pensen mit Erfahrung willkommen' },
+      { label: 'Praktikumsangebot', path: '/pflegt-schaffae/praktikum', description: 'Sinnvolle Einblicke vor Ausbildung oder Studium' },
+      { label: 'Lehrstellen', path: '/pflegt-schaffae/lehrstellen', description: 'Ausbildung FaGe, AGS, Küche & Hotellerie' },
+      { label: 'Freiwilligenarbeit', path: '/pflegt-schaffae/freiwilligenarbeit', description: 'Zeit schenken bei Spaziergängen, Spielen oder Anlässen' },
+    ],
+  },
+  {
+    id: 'kontakt',
+    label: 'Kontakt',
+    path: '/kontakt',
+    isHighlight: true,
+    children: [],
+  },
+];

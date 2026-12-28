@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  /* Logofarben & Markenpalette Senecasa AG */
+  --color-orange: #F89728;
+  --color-orange-hover: #E58315;
+  --color-orange-soft: #FEF4E7;
+  --color-orange-dark: #A65604;
+
+  --color-green: #BED73B;
+  --color-green-dark: #4B5B0E;
+  --color-green-soft: #F4F8E0;
+
+  --color-petrol: #1B7576;
+  --color-petrol-hover: #145B5C;
+  --color-petrol-soft: #EAF4F4;
+
+  --color-yellow: #FAE612;
+  --color-red: #ED1C24;
+
+  --color-grey: #9FA4A5;
+  --color-header-bg: #EAEAEA;
+  --color-header-border: #D4D7D8;
+
+  --color-text: #21211F;
+  --color-text-muted: #525450;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F8F8F6;
+  --color-border: #E2E3DF;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-text);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--color-petrol);
+    outline-offset: 2px;
+  }
+}
+
+/* Seniorenfreundliche, grosse Klickflächen */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-orange);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-orange-hover);
+}
+
+.btn-petrol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-petrol);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: background-color 150ms ease;
+}
+
+.btn-petrol:hover {
+  background-color: var(--color-petrol-hover);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--color-petrol);
+  background-color: #FFFFFF;
+  color: var(--color-petrol);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-petrol);
+  color: #FFFFFF;
+}
+
+/* Dezenter Marken-Akzentstreifen in Orange & Grün */
+.brand-accent-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-orange) 0%, var(--color-orange) 55%, var(--color-green) 55%, var(--color-green) 100%);
+}

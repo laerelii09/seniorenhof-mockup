@@ -1,0 +1,59 @@
+name: CI – Build & Fehleranalyse
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-build:
+    name: Lint, Build & Asset-Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Code-Analyse & Linting (ESLint)
+        run: |
+          echo "::group::ESLint Fehleranalyse"
+          npm run lint
+          echo "::endgroup::"
+
+      - name: Produktions-Build prüfen (Vite)
+        run: |
+          echo "::group::Vite Build-Check"
+          npm run build
+          echo "::endgroup::"
+
+      - name: Lokale Bilder & SVG-Logos im Build prüfen
+        run: |
+          echo "::group::Prüfung auf fehlende Bilder & SVG-Logos"
+          node -e "
+            const fs = require('fs');
+            const path = require('path');
+            const required = [
+              'dist/images/logo-seniorenhof.svg',
+              'dist/images/logo-seniorenhuus.svg',
+              'dist/images/seniorenhof-aussen.jpg',
+              'dist/images/seniorenhuus-aussen.jpg',
+              'dist/images/alltag-ausflug.jpg'
+            ];
+            const missing = required.filter((f) => !fs.existsSync(path.resolve(f)));
+            if (missing.length > 0) {
+              console.error('FEHLER: Folgende Assets fehlen im Build:', missing.join(', '));
+              process.exit(1);
+            }
+            console.log('Alle geprüften Bilder und SVG-Logos sind im Build vorhanden.');
+          "
+          echo "::endgroup::"

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 146" role="img" aria-labelledby="seniorenhof-logo-title">
+  <title id="seniorenhof-logo-title">Seniorenhof – Pflegt Läbe im Dorf Iffwil</title>
+  <!-- Illustration: Historischer Hof & Stöckli in Iffwil -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Graue Wolke rechts hinter dem Dach -->
+    <path d="M174 14 C180 8, 198 8, 209 13 C215 16, 207 24, 196 24 C187 24, 180 20, 174 14 Z" fill="#9FA4A5" opacity="0.85" />
+    <path d="M192 25 C200 24, 210 24, 216 25" stroke="#6E7374" stroke-width="1.4" />
+
+    <!-- Grauer Bodenschatten -->
+    <path d="M98 73 C124 67, 168 65, 206 64 C196 69, 178 73, 155 75 C132 77, 110 78, 98 73 Z" fill="#9FA4A5" opacity="0.72" />
+    <path d="M114 77 C132 74, 156 73, 178 74 C160 80, 130 81, 114 77 Z" fill="#9FA4A5" opacity="0.58" />
+
+    <!-- Gelbe Bäume links (Hintergrund & Vordergrund) -->
+    <path d="M67 28 C62 18, 72 10, 82 13 C88 12, 95 17, 93 25 C96 31, 90 38, 83 39 C85 45, 76 50, 70 44 C64 41, 63 33, 67 28 Z" fill="#FAE612" />
+    <path d="M89 15 C84 10, 74 9, 69 14 C64 17, 62 24, 67 29 C61 33, 64 42, 71 43 C69 49, 77 54, 83 51" stroke="#21211F" stroke-width="2" />
+
+    <!-- Gelber Baum zwischen Hof und Stöckli -->
+    <path d="M184 48 C181 40, 188 35, 195 38 C197 31, 207 30, 211 37 C214 43, 210 51, 203 52 C196 55, 187 54, 184 48 Z" fill="#FAE612" />
+    <path d="M187 56 C181 52, 180 43, 186 39 C190 36, 195 36, 198 33 C202 29, 209 30, 211 35" stroke="#21211F" stroke-width="1.8" />
+    <path d="M204 42 L201 56" stroke="#21211F" stroke-width="1.8" />
+
+    <!-- Haupthaus Dach (warmes Ocker-Orange) -->
+    <path d="M113 4 L170 18 L178 29 C174 33, 168 35, 162 32 C156 35, 146 37, 134 34 C128 33, 124 27, 120 20 L113 4 Z" fill="#E89D24" />
+    <!-- Dach-Umriss & Giebel -->
+    <path d="M86 34 C94 20, 102 8, 113 3 L170 17 L188 38" stroke="#21211F" stroke-width="2.2" />
+    <path d="M113 3 C117 14, 125 26, 131 33 L184 39" stroke="#21211F" stroke-width="1.7" />
+    <path d="M92 34 C97 22, 104 14, 112 13 C116 13, 119 16, 122 20" stroke="#21211F" stroke-width="1.7" />
+    <!-- Dachfenster-Akzente -->
+    <path d="M138 23 L141 26 M149 24 L151 27 M164 25 L166 28" stroke="#21211F" stroke-width="2.2" />
+
+    <!-- Fassade Haupthaus (Fenster & Struktur) -->
+    <path d="M105 24 L108 26 M117 24 L120 25 M113 35 L117 37 M121 35 L125 36 M117 45 L121 45" stroke="#21211F" stroke-width="2.2" />
+    <path d="M132 36 L132 54 M138 38 L141 38 M167 43 L179 43 M173 40 L173 51 M174 58 L174 62" stroke="#21211F" stroke-width="1.8" />
+    <path d="M128 56 L142 56 M102 62 L180 62" stroke="#21211F" stroke-width="2" />
+
+    <!-- Gelber Baum links vor dem Hof -->
+    <path d="M88 47 C84 39, 92 33, 99 35 C103 31, 111 35, 110 43 C113 48, 107 57, 99 56 C92 57, 86 53, 88 47 Z" fill="#FAE612" />
+    <path d="M98 33 C104 31, 110 36, 109 42 C113 47, 109 55, 103 57 L98 66" stroke="#21211F" stroke-width="1.9" />
+    <path d="M70 59 L95 60" stroke="#21211F" stroke-width="1.7" />
+
+    <!-- Gelber Busch mittig vor dem Hof -->
+    <path d="M142 46 C140 39, 147 34, 154 37 C160 35, 165 42, 161 48 C164 53, 158 59, 151 57 C145 58, 140 52, 142 46 Z" fill="#FAE612" />
+    <path d="M150 36 C143 37, 139 44, 143 49 C142 54, 147 57, 151 58 L151 63" stroke="#21211F" stroke-width="1.7" />
+
+    <!-- Kleines Stöckli rechts -->
+    <path d="M212 40 L226 26 L243 41 Z" fill="#E89D24" />
+    <path d="M210 39 L226 25 L246 41" stroke="#21211F" stroke-width="2" />
+    <path d="M214 41 L241 41 M225 32 L227 36 M218 47 L232 47 M238 49 L245 49 M242 46 L242 53 M213 56 L216 56 M222 55 L224 57 M203 60 L242 60" stroke="#21211F" stroke-width="1.7" />
+  </g>
+
+  <!-- Wortmarke: SENIORENHOF -->
+  <text
+    x="2"
+    y="119"
+    fill="#21211F"
+    font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+    font-size="39.5"
+    letter-spacing="1.2"
+  ><tspan font-weight="300">SENIOREN</tspan><tspan font-weight="800" letter-spacing="0.4">HOF</tspan></text>
+
+  <!-- Claim -->
+  <text
+    x="301"
+    y="141"
+    text-anchor="end"
+    fill="#21211F"
+    font-family="'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+    font-size="14.2"
+    font-weight="400"
+    letter-spacing="0.55"
+  >PFLEGT LÄBE IM DORF IFFWIL</text>
+</svg>
